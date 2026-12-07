@@ -863,7 +863,9 @@ feed();
 (()=>{
 const URL='https://qeemcoceviixuguhbkwa.supabase.co',KEY='sb_publishable_rdBuEs8UnSbxMlQV2ZoV7g_tWqABZ3_';
 const chars={},cmap=new Map(),seen=new Set(),held={};
-let pending=0,live=false,run=false,last='',after=0,warned=0;
+let pending=0,live=false,run=false,last='',after=0,warned=0,cAfter=0,likes=0;
+// Android arka plan bildirimleri için: ne kadarını gördüğümüzü bildir
+const bridge=()=>{try{window.AndroidBridge&&AndroidBridge.sync(me.nick,ID.token,after,cAfter,likes)}catch(e){}};
 const call=async(path,opt={})=>{const r=await fetch(URL+path,{...opt,headers:{apikey:KEY,'Content-Type':'application/json',...(opt.headers||{})}});const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t.slice(0,160));return t?JSON.parse(t):null};
 const rest=(p,o)=>call('/rest/v1/'+p,o),rpc=(f,a)=>call('/rest/v1/rpc/'+f,{method:'POST',body:JSON.stringify(a)});
 const warn=m=>{const n=Date.now();if(n-warned>15000){warned=n;say(m)}};
@@ -912,6 +914,10 @@ async function pull(){
   C.forEach(c=>{const x=byDb.get(c.post_id);if(!x)return;chars[c.nick]=c.char;let o=cmap.get(c.id);
    if(!o){o={u:c.nick,t:c.body,s:0,v:0,r:[],db:c.id};cmap.set(c.id,o);const par=c.parent_id&&cmap.get(c.parent_id);(par?par.r:x.comments).push(o)}
    o.s=c.base_score+(cs[c.id]||0);o.v=cm[c.id]||0});
+  cAfter=C.reduce((m,c)=>Math.max(m,c.id),0);
+  const mp=new Set(P.filter(p=>p.nick===me.nick).map(p=>p.id)),mc=new Set(C.filter(c=>c.nick===me.nick).map(c=>c.id));
+  likes=PV.filter(v=>v.val===1&&v.voter!==me.nick&&mp.has(v.post_id)).length+CV.filter(v=>v.val===1&&v.voter!==me.nick&&mc.has(v.comment_id)).length;
+  bridge();
   refresh();
  }catch(e){console.warn(e);warn(live?'Sunucuya ulaşılamadı':'Çevrimdışı: örnek veriler gösteriliyor')}
  finally{run=false}
@@ -927,12 +933,13 @@ async function msgs(){
    const mine=r.from_nick===me.nick,u=mine?r.to_nick:r.from_nick,m=[mine?1:0,r.body,hm(r.created_at)];if(mine)m[3]=2;m.db=r.id;
    if(mine||chats[u]||friends.has(u)||me.dm){(chats[u]=chats[u]||[]).push(m);if(!mine){fresh++;who=u}}
    else{(held[u]=held[u]||[]).push(m);if(!reqs.some(q=>q.u===u)){reqs.push({u,t:r.body});fresh++;who=u}}});
+  bridge();
   if(fresh){if(view==='inbox'){const inp=$('#msg');if(!inp||!inp.value){render();if(open)$('#page').scrollTop=1e6}}else say('Yeni mesaj: '+who)}
  }catch(e){console.warn(e)}
 }
 
 window.sb={post,comment,vote,poll,send,take,pull,chars};
-const tick=()=>{if(!document.hidden){pull().then(msgs)}};
+const tick=()=>{if(!document.hidden){try{window.AndroidBridge&&AndroidBridge.alive()}catch(e){}pull().then(msgs)}};
 (async()=>{
  try{if(!await claim())throw new Error('nick');await pull();await msgs()}catch(e){console.warn(e);warn('Çevrimdışı: örnek veriler gösteriliyor')}
  setInterval(tick,6000);document.addEventListener('visibilitychange',tick);
