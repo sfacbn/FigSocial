@@ -902,6 +902,7 @@ async function pull(){
    rest('poll_votes?select=post_id,voter,opt&limit=1000')]);
   if(pending)return;
   const sig=JSON.stringify([P,C,PV,CV,PO]);if(live&&sig===last)return;last=sig;
+  const wasLive=live;
   if(!live){list.length=0;Object.keys(chats).forEach(k=>delete chats[k]);reqs.length=0;friends.clear();live=true;say('Sunucuya bağlandı')}
   const sum=(rows,key)=>{const s={},m={};rows.forEach(r=>{s[r[key]]=(s[r[key]]||0)+r.val;if(r.voter===me.nick)m[r[key]]=r.val});return[s,m]};
   const[ps,pm]=sum(PV,'post_id'),[cs,cm]=sum(CV,'comment_id');
@@ -914,9 +915,14 @@ async function pull(){
   C.forEach(c=>{const x=byDb.get(c.post_id);if(!x)return;chars[c.nick]=c.char;let o=cmap.get(c.id);
    if(!o){o={u:c.nick,t:c.body,s:0,v:0,r:[],db:c.id};cmap.set(c.id,o);const par=c.parent_id&&cmap.get(c.parent_id);(par?par.r:x.comments).push(o)}
    o.s=c.base_score+(cs[c.id]||0);o.v=cm[c.id]||0});
-  cAfter=C.reduce((m,c)=>Math.max(m,c.id),0);
   const mp=new Set(P.filter(p=>p.nick===me.nick).map(p=>p.id)),mc=new Set(C.filter(c=>c.nick===me.nick).map(c=>c.id));
-  likes=PV.filter(v=>v.val===1&&v.voter!==me.nick&&mp.has(v.post_id)).length+CV.filter(v=>v.val===1&&v.voter!==me.nick&&mc.has(v.comment_id)).length;
+  const likesNow=PV.filter(v=>v.val===1&&v.voter!==me.nick&&mp.has(v.post_id)).length+CV.filter(v=>v.val===1&&v.voter!==me.nick&&mc.has(v.comment_id)).length;
+  if(wasLive){
+   const nc=C.filter(c=>c.id>cAfter&&c.nick!==me.nick&&(mp.has(c.post_id)||mc.has(c.parent_id))),lc=nc[nc.length-1];
+   if(lc)say(lc.nick+(mc.has(lc.parent_id)?' yorumuna yanıt verdi':' konuna yorum yaptı'));
+   else if(likesNow>likes)say('Yeni beğeni aldın');
+  }
+  cAfter=C.reduce((m,c)=>Math.max(m,c.id),0);likes=likesNow;
   bridge();
   refresh();
  }catch(e){console.warn(e);warn(live?'Sunucuya ulaşılamadı':'Çevrimdışı: örnek veriler gösteriliyor')}
