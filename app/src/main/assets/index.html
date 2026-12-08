@@ -484,7 +484,7 @@ nav .add svg{width:28px;height:28px;stroke-width:3}
 <div id="app">
 <main>
  <div class="view" id="feed" tabindex="0" aria-label="Konu akışı"></div>
- <div class="tabs" id="tabs"><button data-t="tr" class="on">Gündem</button><button data-t="il">İstanbul</button><button data-t="follow">Takip</button></div>
+ <div class="tabs" id="tabs"><button data-t="tr" class="on">Gündem</button><button data-t="il">İstanbul</button><button data-t="follow">Takip</button><button class="bell" data-bell aria-label="Bildirimler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><i id="nbadge" hidden></i></button></div>
  <div class="view" id="page" hidden></div>
 </main>
 <nav id="nav">
@@ -863,7 +863,14 @@ feed();
 (()=>{
 const URL='https://qeemcoceviixuguhbkwa.supabase.co',KEY='sb_publishable_rdBuEs8UnSbxMlQV2ZoV7g_tWqABZ3_';
 const chars={},cmap=new Map(),seen=new Set(),held={};
-let pending=0,live=false,run=false,last='',after=0,warned=0,cAfter=0,likes=0;
+// Bildirim listesi: görülen son yorum/mesaj/beğeni sayısı telefonda saklanır, uygulama kapalıyken gelenler de listeye düşer.
+const num=k=>{const v=store.get(k);return v===null||v===''||isNaN(+v)?null:+v};
+const notes=(()=>{try{const a=JSON.parse(store.get('fig_notes')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}})();
+const saveNotes=()=>store.set('fig_notes',JSON.stringify(notes));
+const unread=()=>notes.filter(n=>!n.read).length;
+const badge=()=>{try{const n=unread(),b=document.getElementById('nbadge');if(b){b.textContent=n>9?'9+':String(n);b.hidden=!n}}catch(e){}};
+const note=n=>{notes.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),t:Date.now(),read:false,...n});notes.length=Math.min(notes.length,50);saveNotes();badge();if(view==='notif')render()};
+let pending=0,live=false,run=false,last='',after=0,warned=0,cAfter=num('fig_c'),likes=num('fig_l'),mSeen=num('fig_m');
 // Android arka plan bildirimleri için: ne kadarını gördüğümüzü bildir
 const bridge=()=>{try{window.AndroidBridge&&AndroidBridge.sync(me.nick,ID.token,after,cAfter,likes)}catch(e){}};
 const call=async(path,opt={})=>{const r=await fetch(URL+path,{...opt,headers:{apikey:KEY,'Content-Type':'application/json',...(opt.headers||{})}});const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t.slice(0,160));return t?JSON.parse(t):null};
@@ -917,12 +924,15 @@ async function pull(){
    o.s=c.base_score+(cs[c.id]||0);o.v=cm[c.id]||0});
   const mp=new Set(P.filter(p=>p.nick===me.nick).map(p=>p.id)),mc=new Set(C.filter(c=>c.nick===me.nick).map(c=>c.id));
   const likesNow=PV.filter(v=>v.val===1&&v.voter!==me.nick&&mp.has(v.post_id)).length+CV.filter(v=>v.val===1&&v.voter!==me.nick&&mc.has(v.comment_id)).length;
-  if(wasLive){
-   const nc=C.filter(c=>c.id>cAfter&&c.nick!==me.nick&&(mp.has(c.post_id)||mc.has(c.parent_id))),lc=nc[nc.length-1];
-   if(lc)say(lc.nick+(mc.has(lc.parent_id)?' yorumuna yanıt verdi':' konuna yorum yaptı'));
-   else if(likesNow>likes)say('Yeni beğeni aldın');
+  const maxC=C.reduce((m,c)=>Math.max(m,c.id),0);let added=[];
+  if(cAfter!==null){
+   C.filter(c=>c.id>cAfter&&c.nick!==me.nick&&(mp.has(c.post_id)||mc.has(c.parent_id))).slice(-20).forEach(c=>{
+    const reply=mc.has(c.parent_id);added.push(reply?'yorumuna yanıt verdi':'konuna yorum yaptı');
+    note({type:reply?'reply':'comment',who:c.nick,text:c.body.slice(0,120),post:c.post_id})});
+   if(likes!==null&&likesNow>likes){added.push('beğeni');note({type:'like',n:likesNow-likes})}
   }
-  cAfter=C.reduce((m,c)=>Math.max(m,c.id),0);likes=likesNow;
+  if(added.length){const l=notes[0];say(added.length>1?added.length+' yeni bildirim':l.type==='like'?'Yeni beğeni aldın':l.who+' '+added[0])}
+  cAfter=maxC;likes=likesNow;store.set('fig_c',String(cAfter));store.set('fig_l',String(likes));
   bridge();
   refresh();
  }catch(e){console.warn(e);warn(live?'Sunucuya ulaşılamadı':'Çevrimdışı: örnek veriler gösteriliyor')}
@@ -933,18 +943,46 @@ async function msgs(){
  if(pending||!live)return;
  try{
   const rows=await rpc('get_messages',{p_nick:me.nick,p_token:ID.token,p_after:after});
-  if(pending||!rows||!rows.length)return;
+  if(!rows)return;
+  if(mSeen===null&&!rows.length){mSeen=0;store.set('fig_m','0')}
+  if(pending||!rows.length)return;
+  const base=mSeen===null;
   let fresh=0,who='';
   rows.forEach(r=>{after=Math.max(after,r.id);if(seen.has(r.id))return;seen.add(r.id);
    const mine=r.from_nick===me.nick,u=mine?r.to_nick:r.from_nick,m=[mine?1:0,r.body,hm(r.created_at)];if(mine)m[3]=2;m.db=r.id;
+   if(!mine&&!base&&r.id>mSeen)note({type:'msg',who:u,text:r.body.slice(0,120)});
    if(mine||chats[u]||friends.has(u)||me.dm){(chats[u]=chats[u]||[]).push(m);if(!mine){fresh++;who=u}}
    else{(held[u]=held[u]||[]).push(m);if(!reqs.some(q=>q.u===u)){reqs.push({u,t:r.body});fresh++;who=u}}});
+  mSeen=Math.max(mSeen||0,after);store.set('fig_m',String(mSeen));
   bridge();
   if(fresh){if(view==='inbox'){const inp=$('#msg');if(!inp||!inp.value){render();if(open)$('#page').scrollTop=1e6}}else say('Yeni mesaj: '+who)}
  }catch(e){console.warn(e)}
 }
 
-window.sb={post,comment,vote,poll,send,take,pull,chars};
+// Bildirim ekranı: zil, liste, dokununca ilgili konu ya da sohbet açılır
+const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'az önce':s<3600?Math.floor(s/60)+' dk':s<86400?Math.floor(s/3600)+' sa':Math.floor(s/86400)+' gün'};
+const what={msg:'sana mesaj yazdı',comment:'konuna yorum yaptı',reply:'yorumuna yanıt verdi'};
+const readAll=()=>{let c=false;notes.forEach(n=>{if(!n.read){n.read=true;c=true}});if(c){saveNotes();badge()}};
+if(typeof pages!=='undefined')pages.notif=()=>{
+ const l=notes.slice();
+ const html='<button class="back" data-nback><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Akış</span></button><h1>Bildirimler</h1>'
+  +(l.length?l.map(n=>`<button class="item note${n.read?'':' unread'}" data-note="${esc(n.id)}"><div class="av">${n.type==='like'?'❤️':esc(charOf(n.who))}</div><div><b>${n.type==='like'?n.n+' yeni beğeni aldın':esc(n.who)+' '+what[n.type]}</b>${n.text?`<div class="mute">${esc(n.text)}</div>`:''}</div><span class="mute">${ago(n.t)}</span></button>`).join('')+'<button class="small" data-nclear>Tümünü temizle</button>'
+   :'<div class="box"><b>Henüz bildirim yok</b><span class="mute">Biri sana mesaj yazınca, konuna ya da yorumuna cevap verince veya beğenince burada görürsün.</span></div>');
+ setTimeout(readAll,0);
+ return html};
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-bell],[data-nback],[data-note],[data-nclear]');if(!b)return;
+ e.stopPropagation();e.preventDefault();const d=b.dataset;
+ if('bell' in d){open=null;sub=null;go('notif');return}
+ if('nback' in d){go('home');return}
+ if('nclear' in d){notes.length=0;saveNotes();badge();render();return}
+ const n=notes.find(x=>x.id===d.note);if(!n)return;
+ if(n.type==='msg'){if(chats[n.who]){open=n.who}else{box='reqs';open=null}go('inbox');return}
+ if(n.type==='like'){open=null;sub=null;go('me');return}
+ const x=list.find(p=>p.db===n.post);go('home');if(x)openTopic(x)
+},true);
+badge();
+window.sb={post,comment,vote,poll,send,take,pull,chars,notes};
 const tick=()=>{if(!document.hidden){try{window.AndroidBridge&&AndroidBridge.alive()}catch(e){}pull().then(msgs)}};
 (async()=>{
  try{if(!await claim())throw new Error('nick');await pull();await msgs()}catch(e){console.warn(e);warn('Çevrimdışı: örnek veriler gösteriliyor')}
@@ -952,7 +990,17 @@ const tick=()=>{if(!document.hidden){try{window.AndroidBridge&&AndroidBridge.ali
 })();
 })();
 </script>
-<style>body{padding:0!important}#app{max-width:none!important;border:0!important;min-height:0!important}</style>
+<style>body{padding:0!important}#app{max-width:none!important;border:0!important;min-height:0!important}
+.tabs .bell{flex:none;width:46px;position:relative;display:grid;place-items:center;padding:8px 0}
+.tabs .bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs .bell i{position:absolute;top:1px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e5484d;color:#fff;font:700 10px/17px system-ui,sans-serif;font-style:normal;text-align:center;box-sizing:border-box;border:1.5px solid var(--panel)}
+.tabs .bell i[hidden]{display:none}
+#page .item.note{position:relative;padding:10px 0 10px 18px}
+#page .item.note.unread::before{content:'';position:absolute;left:2px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--accent)}
+#page .item.note.unread b{color:var(--fg)}
+#page .item.note:not(.unread) b{font-weight:600;opacity:.8}
+#page .item.note b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page .item.note+.small{margin-top:14px;align-self:flex-start}</style>
 <script>window.appBack=()=>{if(!$('#legal').hidden){closeLegal();return true}
 if(!$('#crop').hidden){$('#ccancel').click();return true}
 if(!$('#sheet').hidden){$('#close').click();return true}
