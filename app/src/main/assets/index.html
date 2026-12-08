@@ -497,10 +497,10 @@ nav .add svg{width:28px;height:28px;stroke-width:3}
 <div class="sheet page" id="sheet" hidden><div class="row shead"><button class="back only" id="close" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b>Yorumlar</b></div><div class="stop"><h2 id="stitle"></h2><div class="smeta" id="smeta"></div></div><div class="list" id="clist"></div><form class="row" id="cform"><input class="field" id="cinput" placeholder="Yorum yaz" aria-label="Yorum" maxlength="500"><button class="btn">Gönder</button></form></div>
 <form id="reg" class="pad">
 <h1 style="text-align:center;font-family:Montserrat,Figtree,sans-serif">fig <span style="color:#ff7a14">social</span>'a katıl</h1>
-<p class="mute">Hesabını oluşturmak için bilgilerini gir ve e-posta ya da telefon doğrulama yöntemini seç.</p>
+<p class="mute demo-note"><b class="demo-pill">DEMO</b> Örnek kayıt ekranı: girdiğin bilgiler kaydedilmez ve hiçbir yere gönderilmez.</p>
 <div id="regDetails">
-<input class="field" id="rname" placeholder="Adın" aria-label="Adın" autocomplete="given-name" required>
-<input class="field" id="rsurname" placeholder="Soyadın" aria-label="Soyadın" autocomplete="family-name" required>
+<div class="two"><input class="field" id="rname" placeholder="Adın" aria-label="Adın" autocomplete="given-name" required>
+<input class="field" id="rsurname" placeholder="Soyadın" aria-label="Soyadın" autocomplete="family-name" required></div>
 <div class="chips" style="display:flex;gap:8px;margin:10px 0">
 <button type="button" class="small on" id="useEmail" aria-pressed="true">E-posta ile</button>
 <button type="button" class="small" id="usePhone" aria-pressed="false">Telefon ile</button>
@@ -519,7 +519,7 @@ nav .add svg{width:28px;height:28px;stroke-width:3}
 <div id="regVerify" hidden>
 <p class="mute" id="codeInfo">Doğrulama kodunu gir.</p>
 <input class="field" id="rcode" placeholder="6 haneli doğrulama kodu" aria-label="6 haneli doğrulama kodu" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
-<p class="mute" style="font-size:12px">Bu HTML önizlemesinde gerçek e-posta/SMS gönderimi aktif değildir. Gerçek kod gönderimi ve güvenli doğrulama için sunucu (ör. Supabase Auth) bağlantısı gerekir.</p>
+<p class="mute demo-note"><b class="demo-pill">DEMO</b> Gerçek e-posta ya da SMS gönderilmez. Devam etmek için 6 haneli herhangi bir sayı yaz (ör. 123456).</p>
 <button class="btn" type="button" id="verifyCode">Devam et</button>
 <button type="button" class="small" id="editDetails">Bilgilerimi değiştir</button>
 </div>
@@ -749,13 +749,13 @@ $('#sendCode').onclick=()=>{
  if(regMethod==='phone'&&contact.replace(/\D/g,'').length<10)return say('Geçerli bir telefon numarası gir');
  if(!consented())return;
  me.consent={surum:'taslak-1',zaman:new Date().toISOString()};
- $('#codeInfo').textContent='Demo akışı: '+contact+' için doğrulama kodu ekranı. Gerçek kod gönderimi sunucu bağlantısı bekliyor.';
+ $('#codeInfo').textContent='Doğrulama kodunu gir.';
  $('#regDetails').hidden=true;$('#regVerify').hidden=false;$('#rcode').focus();
 };
 $('#verifyCode').onclick=()=>{
  const code=$('#rcode').value.trim();
  if(!/^\d{6}$/.test(code))return say('6 haneli kodu gir');
- say('Bu önizlemede kod doğrulaması simüle edilir; gerçek üyelik için Supabase Auth bağlantısı gerekir.');
+ $('#reg').hidden=true;say('Demo: örnek hesapla girildi, bilgilerin kaydedilmedi');
 };
 $('#editDetails').onclick=()=>{$('#regVerify').hidden=true;$('#regDetails').hidden=false};
 $('#reg').onsubmit=e=>e.preventDefault();
@@ -1000,7 +1000,30 @@ const tick=()=>{if(!document.hidden){try{window.AndroidBridge&&AndroidBridge.ali
 #page .item.note.unread b{color:var(--fg)}
 #page .item.note:not(.unread) b{font-weight:600;opacity:.8}
 #page .item.note b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#page .item.note+.small{margin-top:14px;align-self:flex-start}</style>
+#page .item.note+.small{margin-top:14px;align-self:flex-start}
+/* Kayıt ekranı: sıkı dikey düzen, küçük telefonda da kırpılmadan tek ekrana sığar */
+#reg{justify-content:safe center;gap:7px;padding:10px 16px}
+#reg img.mini{width:50px;max-height:56px;margin:0 auto}
+#reg h1{font-size:21px;line-height:1.2;margin:0}
+#reg .demo-note{font-size:12.5px;line-height:1.4;margin:0;text-align:center}
+#reg .demo-pill{display:inline-block;font-size:10.5px;letter-spacing:.06em;padding:1px 7px;border-radius:99px;background:rgba(255,122,20,.16);color:#ff9a4d;margin-right:4px;vertical-align:1px}
+body.light #reg .demo-pill{color:#a84a00;background:#fff0e3}
+#reg .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#reg .field{margin:0;padding:9px 12px;font-size:15px}
+#reg .chips{margin:0!important}
+#reg .chips .small{padding:8px 6px;font-size:14px}
+#reg #contactLabel{display:none}
+#reg #regDetails,#reg #regVerify{display:flex;flex-direction:column;gap:7px}
+#reg #regDetails[hidden],#reg #regVerify[hidden]{display:none}
+#reg .nickname-note{margin:0;font-size:12px;line-height:1.35}
+#reg .consent{margin:0;gap:6px;font-size:12px;line-height:1.35}
+#reg .consent input{width:17px;height:17px}
+#reg .verify-send-btn{margin:2px 0 0;padding:10px 16px}
+#reg .or{margin:0;font-size:12px}
+#reg #google{padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#reg #skip{padding:7px 12px}
+#reg .legalfoot{font-size:11.5px;margin:0}
+#regVerify p{margin:0}</style>
 <script>window.appBack=()=>{if(!$('#legal').hidden){closeLegal();return true}
 if(!$('#crop').hidden){$('#ccancel').click();return true}
 if(!$('#sheet').hidden){$('#close').click();return true}
