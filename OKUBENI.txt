@@ -1,0 +1,16 @@
+FiG social - Android projesi (demo)
+
+APK alma:
+1. Bilgisayara Android Studio kur (developer.android.com/studio).
+2. Bu zip dosyasini bir klasore cikar.
+3. Android Studio > Open > FiGSocialAndroid klasorunu sec.
+4. Ilk acilista esitleme (Gradle Sync) bitene kadar bekle. Internet gerekir.
+   SDK 36 eksik derse "Install missing SDK" baglantisina tikla.
+5. Menu: Build > Build App Bundle(s) / APK(s) > Build APK(s)
+   (bazi surumlerde: Build > Generate App Bundles or APKs > Generate APKs)
+6. APK: app/build/outputs/apk/debug/app-debug.apk
+7. Dosyayi telefona gonder, ac, "bilinmeyen kaynaklardan yukleme" iznini ver.
+
+Not: Bu deneme (debug) APK'sidir. Play Store icin imzali surum (AAB) gerekir.
+Uygulamanin sunucusu yoktur; veriler kapaninca silinir.
+Sayfayi degistirmek icin: app/src/main/assets/index.html
