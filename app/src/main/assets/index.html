@@ -2063,7 +2063,8 @@ setTimeout(put,400);
 const SB_URL='https://rhzndgunwobeacscgecy.supabase.co',KEY='sb_publishable_U1H-JaPT-8XbtAseDuomrg_caEoV_Yx';
 const RK='fig_remember';let REM=true;try{REM=localStorage.getItem(RK)!=='0'}catch(e){}
 const AUTH_STORE={getItem:k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},setItem:(k,v)=>{try{if(REM){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
-const SB=supabase.createClient(SB_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:AUTH_STORE}});
+const IN_APP=/FigApp/.test(navigator.userAgent);
+const SB=supabase.createClient(SB_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:AUTH_STORE,flowType:IN_APP?'pkce':'implicit'}});
 const MEDIA=SB_URL+'/storage/v1/object/public/profile-media/';
 let uid=null,email='',isAdmin=false,booted=false,booting=false,lastLoad=0;
 const U={byId:{},byNick:{}},PATHS={photo:null,cover:null},RQ={},NR=new Set();
@@ -2347,6 +2348,7 @@ function wireAuth(){
  $('#editDetails').onclick=()=>{step='email';paintStep()};
  $('#google').addEventListener('click',setRem,true);
  $('#google').onclick=async()=>{if(mode==='reg'&&!consented())return;
+  if(IN_APP){const {data,error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:'figsocial://auth',skipBrowserRedirect:true}});if(error)return fail(error);location.href=data.url;return}
   const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)fail(error)};
  $('#rpass').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doAuth().catch(fail)}};
  $('#rcode').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkCode().catch(fail)}}}
@@ -2503,6 +2505,11 @@ setInterval(async()=>{if(!booted||document.hidden)return;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&booted&&Date.now()-lastLoad>90000&&view==='home'&&$('#sheet').hidden)hook.pull()});
 
 /* ---- başlat ---- */
+/* uygulama: tarayicidan figsocial://auth ile donen Google girisini tamamla */
+window.appAuth=async u=>{try{const q=new URL(u);const er=q.searchParams.get('error_description')||q.searchParams.get('error');
+ if(er)return say('Google girişi tamamlanamadı: '+er);
+ const code=q.searchParams.get('code');if(!code)return;
+ const {error}=await SB.auth.exchangeCodeForSession(code);if(error)fail(error)}catch(e){fail(e)}};
 prepAuth();wireAuth();
 (async()=>{const {data}=await SB.auth.getSession();
  if(data.session){uid=data.session.user.id;await boot()}else reg.hidden=false})().catch(e=>{console.error(e);reg.hidden=false});

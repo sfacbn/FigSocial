@@ -15,6 +15,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import org.json.JSONObject;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,6 +25,7 @@ public class MainActivity extends Activity {
     private static final int PICK_FILE = 1;
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
+    private String pendingAuth;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -48,7 +51,14 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
+        s.setUserAgentString(s.getUserAgentString() + " FigApp");
+        pendingAuth = authUrl(getIntent());
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                deliverAuth();
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest request) {
                 try {
@@ -75,6 +85,28 @@ public class MainActivity extends Activity {
         });
         web.loadDataWithBaseURL("https://appassets.androidplatform.net/", readPage(),
                 "text/html", "UTF-8", null);
+    }
+
+    // Tarayicidan figsocial://auth?code=... ile donen Google girisi
+    private String authUrl(Intent i) {
+        Uri u = i == null ? null : i.getData();
+        if (u != null && "figsocial".equals(u.getScheme()) && "auth".equals(u.getHost())) return u.toString();
+        return null;
+    }
+
+    private void deliverAuth() {
+        if (pendingAuth == null) return;
+        String u = pendingAuth;
+        pendingAuth = null;
+        web.evaluateJavascript("window.appAuth&&window.appAuth(" + JSONObject.quote(u) + ")", null);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        pendingAuth = authUrl(intent);
+        deliverAuth();
     }
 
     private String readPage() {
