@@ -1,6 +1,111 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>fig social</title><meta name="theme-color" content="#a869c4"><style id="glass-ui">
+/* ===== Buzlu cam tema: açık ve koyu tema için ortak bileşenler ===== */
+body{--g-r:999px}
+body.light{
+ --bg:#eaebef;--panel:#f3f4f7;--line:rgba(105,114,136,.22);--fg:#15171e;--mute:#586073;color-scheme:light;
+ --g-fill:linear-gradient(150deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.40) 52%,rgba(238,240,245,.62) 100%);
+ --g-fill-2:linear-gradient(150deg,rgba(255,255,255,.66) 0%,rgba(214,218,227,.42) 60%,rgba(228,231,238,.60) 100%);
+ --g-well-fill:linear-gradient(180deg,rgba(222,225,233,.72),rgba(255,255,255,.58));
+ --g-tint:linear-gradient(150deg,rgba(255,255,255,.80),rgba(190,140,215,.38));
+ --g-line:rgba(118,126,148,.32);
+ --g-shadow:0 14px 28px -10px rgba(58,68,95,.30),0 3px 8px rgba(58,68,95,.10);
+ --g-shadow-sm:0 6px 12px -5px rgba(58,68,95,.30),0 1px 3px rgba(58,68,95,.10);
+ --g-inset:inset 0 1.5px 1px rgba(255,255,255,.98),inset 0 -3px 7px rgba(128,138,160,.18);
+ --g-well:inset 0 2px 6px rgba(92,102,128,.22),inset 0 -1px 1px rgba(255,255,255,.95);
+ --g-glow:rgba(168,105,196,.30);
+ --g-knob:linear-gradient(160deg,#fff,#e1e4ec);
+ --g-danger:#c62f3b;
+ --g-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23626879' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+ --g-bg:radial-gradient(70% 45% at 88% 96%,rgba(168,105,196,.16),transparent 70%),radial-gradient(55% 38% at 4% 26%,rgba(255,196,150,.20),transparent 70%),linear-gradient(160deg,#f6f7f9,#e6e8ed);
+}
+body:not(.light){
+ --bg:#14161c;--panel:#1c1f27;--line:rgba(255,255,255,.14);--fg:#f2f3f7;--mute:#a4aab9;color-scheme:dark;
+ --g-fill:linear-gradient(150deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 55%,rgba(255,255,255,.13) 100%);
+ --g-fill-2:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 60%,rgba(255,255,255,.10));
+ --g-well-fill:linear-gradient(180deg,rgba(0,0,0,.34),rgba(255,255,255,.05));
+ --g-tint:linear-gradient(150deg,rgba(255,255,255,.22),rgba(168,105,196,.42));
+ --g-line:rgba(255,255,255,.22);
+ --g-shadow:0 14px 28px -8px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.40);
+ --g-shadow-sm:0 6px 12px -4px rgba(0,0,0,.60),0 1px 3px rgba(0,0,0,.35);
+ --g-inset:inset 0 1.5px 1px rgba(255,255,255,.30),inset 0 -3px 7px rgba(0,0,0,.30);
+ --g-well:inset 0 2px 7px rgba(0,0,0,.55),inset 0 -1px 1px rgba(255,255,255,.08);
+ --g-glow:rgba(168,105,196,.42);
+ --g-knob:linear-gradient(160deg,#fafbff,#b9bfcd);
+ --g-danger:#ff8a90;
+ --g-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3c8d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+ --g-bg:radial-gradient(70% 45% at 88% 96%,rgba(168,105,196,.26),transparent 70%),radial-gradient(55% 38% at 4% 26%,rgba(255,170,120,.12),transparent 70%),linear-gradient(160deg,#1b1e26,#101218);
+}
+body #app,body #reg{background:var(--g-bg),var(--bg)}
+body.light #reg{--bg:#eaebef;--panel:#f3f4f7;--line:rgba(105,114,136,.22);--fg:#15171e;--mute:#586073}
+body:not(.light) #reg{--bg:#14161c;--panel:#1c1f27;--line:rgba(255,255,255,.14);--fg:#f2f3f7;--mute:#a4aab9}
+body ::placeholder{color:var(--mute);opacity:.75}
+
+/* Birincil düğme */
+body .btn{background:var(--g-fill),radial-gradient(120% 160% at 100% 125%,var(--g-glow),transparent 60%);color:var(--fg);border:1px solid var(--g-line);border-radius:var(--g-r);box-shadow:var(--g-shadow),var(--g-inset);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);transition:transform .15s,box-shadow .2s}
+body .btn:active{transform:translateY(1px) scale(.985);box-shadow:var(--g-shadow-sm),var(--g-inset)}
+body .btn:disabled{opacity:.5}
+
+/* İkincil düğmeler */
+body .small,body .back,body #page .back,body #google,body #reg #google,body .dens,body .catbar button,body .locchip{background:var(--g-fill-2);color:var(--fg);border:1px solid var(--g-line);border-radius:var(--g-r);box-shadow:var(--g-shadow-sm),var(--g-inset);transition:transform .15s,box-shadow .2s}
+body .small:active,body .back:active{transform:translateY(1px) scale(.985)}
+body .small.danger{color:var(--g-danger)}
+body .chips .on,body #reg .chips .small.on{background:var(--g-tint);border-color:var(--accent);color:var(--fg)}
+body .pill,body .sort button.on{background:var(--g-fill-2);border:1px solid var(--g-line);box-shadow:var(--g-shadow-sm),var(--g-inset);color:var(--fg)}
+
+/* Metin alanı ve seçim kutusu */
+body .field,body .sheet .field,body .sheet.inline .field,body .sheet.page .field,body .rsel select{background:var(--g-well-fill)!important;color:var(--fg);border:1px solid var(--g-line);border-radius:18px;box-shadow:var(--g-well)}
+body input.field,body select.field,body .rsel select{border-radius:var(--g-r);padding-inline:18px}
+body select.field,body .rsel select{-webkit-appearance:none;appearance:none;background:var(--g-chev) no-repeat right 16px center/14px 14px,var(--g-well-fill)!important;padding-right:40px!important}
+
+/* Anahtar (ayarlardaki açma/kapama) */
+body .set input[type=checkbox]{-webkit-appearance:none;appearance:none;width:52px;height:31px;border-radius:var(--g-r);border:1px solid var(--g-line);background:var(--g-well-fill);box-shadow:var(--g-well);position:relative;flex:none;cursor:pointer;transition:background .2s}
+body .set input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--g-knob);box-shadow:0 2px 5px rgba(40,48,70,.35),inset 0 1px 1px rgba(255,255,255,.95);transition:transform .22s cubic-bezier(.3,.7,.3,1)}
+body .set input[type=checkbox]:checked{background:var(--g-tint)}
+body .set input[type=checkbox]:checked::after{transform:translateX(21px)}
+
+/* Üst sekmeler ve bölmeli seçici */
+body .tabs,body .seg{background:var(--g-well-fill);border:1px solid var(--g-line);box-shadow:var(--g-well);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body .tabs button{color:var(--mute)}
+body .tabs button.on,body .seg button.on{background:var(--g-fill);color:var(--fg);border:0;box-shadow:var(--g-shadow-sm),var(--g-inset)}
+body .tabs .bell i{border-color:transparent}
+
+/* Alt menü */
+body nav{background:var(--g-fill);border:1px solid var(--g-line);border-radius:30px;box-shadow:var(--g-shadow),var(--g-inset);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+body nav button.on{background:var(--g-tint)!important;border-radius:22px;box-shadow:var(--g-shadow-sm),var(--g-inset)}
+body nav button.on span{background:transparent!important;box-shadow:none}
+body:not(.light) nav button.on{color:#d9b3ee}
+body nav .add span,body nav .add.on span{background:var(--g-fill),radial-gradient(120% 140% at 100% 120%,var(--g-glow),transparent 60%);color:var(--fg);border:1px solid var(--g-line);box-shadow:var(--g-shadow-sm),var(--g-inset)}
+
+/* Kartlar, paneller, akıştaki konu kartları */
+body .box,body .whereBox{background:var(--g-fill);border:1px solid var(--g-line);border-radius:24px;box-shadow:var(--g-shadow),var(--g-inset);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+body .sheet:not(.inline):not(.page){background:var(--g-fill),var(--panel);border-top:1px solid var(--g-line);border-radius:26px 26px 0 0;box-shadow:0 -14px 30px -12px rgba(40,48,70,.35),var(--g-inset)}
+body #feed.flat .post{background:var(--g-fill),var(--panel);border:1px solid var(--g-line);border-radius:20px;box-shadow:var(--g-shadow-sm),var(--g-inset)}
+body .opt,body #spoll .opt{background:var(--g-well-fill);border-color:var(--g-line);border-radius:16px;box-shadow:var(--g-well)}
+body .popmenu{background:var(--g-fill),var(--panel);border:1px solid var(--g-line);border-radius:18px;box-shadow:var(--g-shadow),var(--g-inset)}
+
+/* Yorum sayfası ve liste satırları (ayarlar, mesajlar, takip listeleri) */
+body .sheet.page{background:var(--g-bg),var(--bg)}
+body .sheet.page .shead{background:var(--g-fill);border-bottom:1px solid var(--g-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body .sheet.page .stop{background:var(--g-fill);border:1px solid var(--g-line);border-radius:22px;box-shadow:var(--g-shadow-sm),var(--g-inset)}
+body .sheet.page #cform{background:var(--g-fill),var(--panel);border-top:1px solid var(--g-line)}
+body .sheet.page .btn{border-radius:var(--g-r)}
+body .item{background:var(--g-fill);border:1px solid var(--g-line);border-radius:22px;box-shadow:var(--g-shadow-sm),var(--g-inset);padding:12px 14px;margin-bottom:10px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body .item .av{background:var(--g-tint);border-radius:14px;box-shadow:var(--g-inset)}
+body .item.unread{border-color:var(--accent)}
+/* Güçlendirme: eski kuralları ez */
+body #page .item{border-radius:22px!important;margin:0 0 10px!important;padding:12px 14px!important;background:var(--g-fill)!important;border:1px solid var(--g-line)!important}
+body #page .set input[type=checkbox]{width:52px!important;height:31px!important;min-width:52px!important;flex:none!important;margin:0!important;border-radius:999px!important;background:var(--g-well-fill)!important;border:1px solid var(--g-line)!important;box-shadow:var(--g-well)!important;padding:0!important}
+body #page .set input[type=checkbox]:checked{background:var(--g-tint)!important}
+/* Ayarlar menüsü: satırlar tek cam blok */
+body #page .item[data-set]{margin:0!important;border-radius:0!important;border-top-width:0!important;box-shadow:var(--g-inset)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body #page .item[data-set]:not(.item[data-set] ~ .item[data-set]){border-radius:24px 24px 0 0!important;border-top-width:1px!important;box-shadow:var(--g-shadow-sm),var(--g-inset)!important}
+body #page .item[data-set]:not(:has(~ .item[data-set])){border-radius:0 0 24px 24px!important;box-shadow:var(--g-shadow),var(--g-inset)!important}
+body #page .item[data-set]:has(~ .item[data-set]){margin-bottom:-10px!important}
+@media (prefers-reduced-motion:reduce){body .btn,body .small,body .back,body .set input[type=checkbox],body .set input[type=checkbox]::after{transition:none}}
+</style>
+</head><body>
 <title>fig social incir rengi</title>
-<script>/* ilk karede aydınlık tema: koyu ekran parlamasın */document.body.classList.add('light')</script><meta name="claude:search" content="fig social Demo, il ve ilçe bazında anonim tartışma uygulamasının telefon önizlemesi. Konu akışı, yorum, anket, mesajlar ve profil ekranları örnek verilerle denenir. Sözlük veya forum uygulamasına benzer.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>/* ilk karede aydınlık tema: koyu ekran parlamasın */document.body.classList.add('light')</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>html{height:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}.toolrow{display:flex;gap:8px}.toolrow .small{flex:1;justify-content:center;text-align:center}
 .whereBox{margin-bottom:2px;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.whereLbl{font-size:12.5px;font-weight:700}.whereBox .row,.whereBox .field{margin:0}
@@ -546,7 +651,7 @@ body.light .popmenu{box-shadow:0 8px 24px rgba(20,20,40,.14)}
 <div class="sheet page" id="sheet" hidden><div class="row shead"><button class="back only" id="close" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b>Konu</b></div><div class="stop"><div class="bdgs" id="sbdg"></div><h2 id="stitle" hidden></h2><h2 class="shd" id="shd" hidden></h2><div id="sbody" class="topic-body"></div><div id="slink"></div><div id="spoll"></div><div class="smeta" id="smeta"></div></div><div class="chead"><b>Yorumlar</b><span class="mute" id="ccount"></span></div><div class="list" id="clist"></div><div id="rbanner" hidden><span></span><button type="button" data-rcancel>Vazgeç</button></div><form class="row" id="cform"><input class="field" id="cinput" placeholder="Yorum yaz" aria-label="Yorum" maxlength="500"><button class="btn">Gönder</button></form><div id="cblocked" class="cblocked" hidden></div></div>
 <form id="reg" class="pad">
 <h1 style="text-align:center;font-family:Montserrat,Figtree,sans-serif">fig <span style="color:#a869c4">social</span>'a katıl</h1>
-<p class="mute demo-note"><b class="demo-pill">DEMO</b> Örnek kayıt ekranı: girdiğin bilgiler kaydedilmez ve hiçbir yere gönderilmez.</p>
+<div class="chips" style="display:flex;gap:8px;margin:6px 0"><button type="button" class="small on" id="modeReg">Kayıt ol</button><button type="button" class="small" id="modeLogin">Giriş yap</button></div>
 <div id="regDetails">
 <div class="two"><input class="field" id="rname" placeholder="Adın" aria-label="Adın" autocomplete="given-name" required>
 <input class="field" id="rsurname" placeholder="Soyadın" aria-label="Soyadın" autocomplete="family-name" required></div>
@@ -556,7 +661,8 @@ body.light .popmenu{box-shadow:0 8px 24px rgba(20,20,40,.14)}
 </div>
 <label class="mute" id="contactLabel" for="rcontact">E-posta adresin</label>
 <input class="field" id="rcontact" type="email" placeholder="ornek@mail.com" aria-label="E-posta adresin" autocomplete="email" required>
-<span class="mute nickname-note">Takma adın sırayla verilir ve değiştirilemez.</span>
+<input class="field" id="rpass" type="password" placeholder="Şifre (en az 8 karakter)" aria-label="Şifre" autocomplete="new-password" minlength="8"><span class="mute nickname-note">Takma adın sırayla verilir ve değiştirilemez.</span>
+<label style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:6px 0"><input type="checkbox" id="arem" checked> Beni hatırla</label>
 <fieldset class="consent"><legend class="sr">Onaylar</legend>
 <div><input type="checkbox" id="cTerms"><span><button type="button" class="lk" data-legal="terms">Kullanım Şartları</button><label for="cTerms">'nı okudum ve kabul ediyorum.</label></span></div>
 <div><input type="checkbox" id="cPriv"><span><button type="button" class="lk" data-legal="privacy">Gizlilik Politikası ve Aydınlatma Metni</button><label for="cPriv">'ni okudum ve anladım.</label></span></div>
@@ -566,10 +672,11 @@ body.light .popmenu{box-shadow:0 8px 24px rgba(20,20,40,.14)}
 <button type="button" id="google">Google ile giriş yap / kayıt ol</button>
 </div>
 <div id="regVerify" hidden>
-<p class="mute" id="codeInfo">Doğrulama kodunu gir.</p>
+<p class="mute" id="codeInfo">E-postanı kontrol et.</p>
 <input class="field" id="rcode" placeholder="6 haneli doğrulama kodu" aria-label="6 haneli doğrulama kodu" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
-<p class="mute demo-note"><b class="demo-pill">DEMO</b> Gerçek e-posta ya da SMS gönderilmez. Devam etmek için 6 haneli herhangi bir sayı yaz (ör. 123456).</p>
+
 <button class="btn" type="button" id="verifyCode">Devam et</button>
+<button type="button" class="small" id="resendCode" disabled>Kodu tekrar gönder</button>
 <button type="button" class="small" id="editDetails">Bilgilerimi değiştir</button>
 </div>
 <button type="button" class="small" id="skip">Kayıtsız göz at</button>
@@ -747,16 +854,18 @@ const canSeeTopic=x=>{const wt=x.whoTopic||(x.only?'followers':'all');if(x.user=
 const canComment=x=>{const wc=x.whoComment||(x.user===me.nick?me.whoComment:'all');if(wc==='none')return false;if(x.user===me.nick)return true;if(wc==='friends')return mutual(x.user);if(wc==='followers')return follows.has(x.user);return true};
 const follows=new Set(['fig012']),blocked=new Set(),friends=new Set(['fig012']),chats={fig012:[[0,'Selam, sahildeki banklar için dilekçe yazalım mı?','10:42'],[1,'Olur, bu hafta bakalım.','10:45',3]]},reqs=[{u:'fig008',t:'Merhaba, otobüs konusunu konuşabilir miyiz?'},{u:'fig48326',t:'Selam, bu akşam Kadıköy\'e geliyor musun?'}];
 {const D=864e5,t0=new Date().setHours(10,42,0,0);const c=chats.fig012;c[0].t=t0;c[1].t=t0+3*60000;c.unshift([0,'Merhaba, konuların hoşuma gitti.','21:05'],[1,'Teşekkürler, sen de yaz bence.','21:08',3]);const y=new Date(t0-D).setHours(21,5,0,0);c[0].t=y;c[1].t=y+3*60000}
-let tab='tr',view='home',cur,tt,open=null,pick=['İstanbul','Kadıköy'],next=100;let rIl=null,rIlce='',distF='',dens='compact',skelNext=false,pendingNew=[],natCat='Tümü';
+let tab='tr',view='home',cur,tt,open=null,pick=['İstanbul','Kadıköy'],next=-1000000;let rIl=null,rIlce='',distF='',dens='compact',skelNext=false,pendingNew=[],natCat='Tümü';
 const say=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2000)};
 const rank=p=>p>=500?'Bölge Sözcüsü':p>=150?'Muhtar':p>=25?'Mahalleli':'Yeni Komşu';
-const pts=(u,il)=>{const mine=u===me.nick,
+/* Gündem eşiği: bölge konusu bu puana ulaşınca Gündem'e düşer. Kullanıcı sayısı arttıkça yükseltilir (ör. 25, 50, 100). */
+const GUNDEM_MIN=1;
+const PTS={};const pts=(u,il)=>{const c=PTS[u];return c?(il?c.regional:c.total):0};const pts0=(u,il)=>{const mine=u===me.nick,
  like=(s,v)=>Math.max(0,s-(mine?v||0:Math.min(v||0,0))); // kendi oyun sayılmaz, beğenmeme puan düşürmez
  let n=0;list.forEach(x=>{if(x.gone||(il&&x.il!==il))return;const own=x.user===u,others=new Set();
   const walk=a=>a.forEach(c=>{if(c.u===u)n+=like(c.s,c.v);else others.add(c.u);walk(c.r||[])});walk(x.comments||[]);
-  if(own)n+=2*like(x.score,x.vote)+others.size+(!x.nat&&x.score>=100?20:0)});
+  if(own)n+=2*like(x.score,x.vote)+others.size+(!x.nat&&x.score>=GUNDEM_MIN?20:0)});
  return n};
-const shown=()=>list.filter(x=>!x.gone&&!isMuted(x)&&!blocked.has(x.user)&&!mutedUsers.has(x.user)&&!x.muted&&(!distF||x.ilce===distF)&&canSeeTopic(x)&&(tab==='tr'?(natCat==='Tümü'||x.cat===natCat):(catFilter==='Tümü'||x.cat===catFilter))&&((tab==='tr'&&(x.nat||x.score>=100))||(tab==='il'&&x.il===(rIl||me.il)&&(!rIlce||x.ilce===rIlce))||(tab==='follow'&&follows.has(x.user)))).sort((a,b)=>(b.fresh||0)-(a.fresh||0)||(b.t-a.t)||(b.id-a.id));
+const shown=()=>list.filter(x=>!x.gone&&!isMuted(x)&&!blocked.has(x.user)&&!mutedUsers.has(x.user)&&!x.muted&&(!distF||x.ilce===distF)&&canSeeTopic(x)&&(tab==='tr'?(natCat==='Tümü'||x.cat===natCat):(catFilter==='Tümü'||x.cat===catFilter))&&((tab==='tr'&&(x.nat||x.score>=GUNDEM_MIN))||(tab==='il'&&x.il===(rIl||me.il)&&(!rIlce||x.ilce===rIlce))||(tab==='follow'&&follows.has(x.user)))).sort((a,b)=>(b.fresh||0)-(a.fresh||0)||(b.t-a.t)||(b.id-a.id));
 const ic={com:'<svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.8-5A8 8 0 1121 12z"/></svg>',save:'<svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',share:'<svg class="li" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>'};
 let order='pop';
 function pollMarkup0(x,limit=2){
@@ -773,7 +882,7 @@ function menuHtml(x,prefix){
  return `<div class="popmenu">${mine?`<button data-${prefix}="editTopic">${mi('<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>','Düzenle','Başlığı ve metni değiştir')}</button><button class="danger" data-${prefix}="delTopic">${mi('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>','Sil','Konuyu kalıcı olarak kaldır')}</button>`:`<button data-${prefix}="report">${mi('<path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/>','Şikâyet et','Kurallara aykırı içerik bildir')}</button><button data-${prefix}="muteu">${mi('<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>','Sessize al',esc(x.user)+' akışında görünmesin')}</button><button class="danger" data-${prefix}="block">${mi('<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>','Engelle','Mesaj ve etkileşimi kapat')}</button>`}</div>`;
 }
 const HOME={fig071:['Ankara','Çankaya'],fig029:['İzmir','Karşıyaka'],fig036:['Bursa','Nilüfer'],fig055:['Konya','Meram'],fig090:['İstanbul','Beşiktaş'],fig067:['Ankara','Keçiören'],fig033:['İzmir','Konak'],fig074:['Bursa','Osmangazi']};
-const homeOf=u=>{const t=list.find(y=>y.user===u&&!y.nat);return t?[t.il,t.ilce]:HOME[u]||null}; // örnek kullanıcı bölgeleri
+const UP={};const homeOf=u=>{const p=u===me.nick?{il:me.il,ilce:me.ilce}:UP[u];return p&&p.il?[p.il,p.ilce]:null}; // örnek kullanıcı bölgeleri
 const regionOf=x=>x.user===me.nick?(me.showRegion?(x.nat?me.ilce:x.ilce):''):x.nat?(homeOf(x.user)||['',''])[1]:x.ilce;
 const followers=new Set(['fig008','fig012','fig021']),approved=new Set();
 const mutual=u=>follows.has(u)&&followers.has(u),direct=u=>mutual(u)||approved.has(u); // karşılıklı takip: onaysız mesaj
@@ -796,14 +905,14 @@ document.addEventListener('click',e=>{if(e.target.closest('.more-wrap'))return;i
 function smeta(){const x=cur;$('#smeta').innerHTML=`<button class="lu" data-m="profile" aria-label="${x.user} profilini aç"><span class="lav">${face(x.user,x.char)}</span>${x.user}</button><span class="mute">${x.ilce} / ${x.il}${x.only?' · Takipçilere':''} · ${when(x.t)}</span><span class="lv"><button data-m="up" class="${x.vote===1?'on':''}" aria-label="Hipe">▲</button><b>${x.score}</b><button data-m="down" class="${x.vote===-1?'on':''}" aria-label="Beğenme">▼</button></span><div class="more-wrap"><button class="more-btn" data-m="menu" aria-label="Konu seçenekleri" aria-expanded="${sheetMenu}">${dotsIco}</button>${sheetMenu?menuHtml(x,'m'):''}</div>`}
 function renderSheetBody(){const x=cur;$('#sbody').innerHTML=editTopicId===x.id?`<div class="rform"><textarea class="field" id="sheetEditInput" maxlength="500">${esc(x.text)}</textarea><div class="chips"><button class="btn" data-se="save">Kaydet</button><button class="small" data-se="cancel">Vazgeç</button></div></div>`:esc(x.text)}
 $('#sbody').onclick=e=>{const se=e.target.closest('[data-se]');if(!se)return;if(se.dataset.se==='cancel'){editTopicId=null;renderSheetBody();return}
- const val=$('#sheetEditInput').value.trim();if(!val)return say('Konu metni boş olamaz');cur.text=val;cur.cat=guessCat(val);editTopicId=null;renderSheetBody();smeta();feed();say('Konu güncellendi')};
+ const val=$('#sheetEditInput').value.trim();if(!val)return say('Konu metni boş olamaz');cur.text=val;editTopicId=null;window.sb&&sb.edit(cur);renderSheetBody();smeta();feed();say('Konu güncellendi')};
 $('#spoll').onclick=e=>{const b=e.target.closest('[data-a="poll"]');if(!b||!cur.poll||cur.poll.v!==null)return;cur.poll.v=+b.dataset.i;cur.poll.o[cur.poll.v][1]++;window.sb&&sb.poll(cur);$('#spoll').innerHTML='<div class="poll-heading">ANKET</div>'+pollMarkup(cur,Infinity);redraw()};
 $('#smeta').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=cur,m=b.dataset.m;
  if(m==='profile'){$('#sheet').hidden=true;openProfile(x.user,x.id);return}
  if(m==='menu'){sheetMenu=!sheetMenu;smeta();return}
  if(m==='editTopic'){sheetMenu=false;editTopicId=x.id;smeta();renderSheetBody();return}
- if(m==='delTopic'){x.gone=true;sheetMenu=false;$('#sheet').hidden=true;feed();say('Konu silindi');return}
- if(m==='report'){sheetMenu=false;smeta();openReport({user:x.user,kind:'Konu',text:x.text});return}
+ if(m==='delTopic'){x.gone=true;window.sb&&sb.delTopic(x);sheetMenu=false;$('#sheet').hidden=true;feed();say('Konu silindi');return}
+ if(m==='report'){sheetMenu=false;smeta();openReport({user:x.user,kind:'Konu',text:x.text,id:x.id});return}
  if(m==='muteu'){sheetMenu=false;mutedUsers.add(x.user);$('#sheet').hidden=true;feed();say(x.user+' sessize alındı');return}
  if(m==='block'){sheetMenu=false;blocked.add(x.user);friends.delete(x.user);follows.delete(x.user);$('#sheet').hidden=true;feed();say(x.user+' engellendi');return}
  vote(x,m==='up'?1:-1,'vote');smeta();redraw()};
@@ -815,8 +924,8 @@ function detach(){settle()}
 function mount(){return;const sh=$('#sheet');if(sh.hidden)return;const p=$(`.post[data-id="${cur.id}"]`);if(p){sh.classList.add('inline');p.append(sh)}else sh.hidden=true}
 const NAT_CATS=['Siyaset','Ekonomi','Sağlık','Ulaşım','Eğitim','Spor','Güvenlik','Çevre','Teknoloji','Dış politika','Kültür ve sanat','Belediye','Etkinlik'];
 /* ---- Akış görsel iyileştirmeleri ---- */
-const seedMax=Math.max(...list.map(x=>x.id));
-const hotIds=()=>{const a=list.filter(x=>!x.gone).sort((p,q)=>q.score-p.score).slice(0,2).map(x=>x.id);list.forEach(x=>{if(!x.gone&&total(x.comments)>=5&&!a.includes(x.id))a.push(x.id)});return a};
+const seedMax=0;
+const hotIds=()=>{const a=list.filter(x=>!x.gone).sort((p,q)=>q.score-p.score).slice(0,2).filter(x=>x.score>=1).map(x=>x.id);list.forEach(x=>{if(!x.gone&&total(x.comments)>=5&&!a.includes(x.id))a.push(x.id)});return a};
 function inner(x){const b=[];if(hotIds().includes(x.id))b.push('<span class="bdg hot">🔥 Gündemde</span>');if(x.id>seedMax&&Date.now()-x.t<6e5)b.push('<span class="bdg new">Yeni</span>');return (b.length?`<div class="bdgs">${b.join('')}</div>`:'')+inner0(x)}
 function pollMarkup(x,limit=2){let h=pollMarkup0(x,limit);if(x.poll&&x.poll.v!==null&&x.poll.v!==undefined){const o=x.poll.o;let mi=0;o.forEach((q,i)=>{if(q[1]>o[mi][1])mi=i});let n=-1;h=h.replace(/<button class="opt"/g,m=>(++n===mi?'<button class="opt top"':m))}return h}
 function chips(){const ds=[...new Set(list.filter(x=>!x.gone).map(x=>x.ilce))].sort((a,b)=>a.localeCompare(b,'tr'));return `<label class="locchip"><span aria-hidden="true">📍</span><span>${esc(distF||'Tüm bölgeler')}</span><select id="distsel" aria-label="İlçe seç"><option value="">Tüm bölgeler</option>${ds.map(d=>`<option ${d===distF?'selected':''}>${esc(d)}</option>`).join('')}</select></label><button class="dens" data-dens aria-label="${dens==='cozy'?'Kompakt görünüm':'Kart görünümü'}">${dens==='cozy'?'☰':'▦'}</button>`}
@@ -841,20 +950,20 @@ function thread(l,depth){const canRep=canComment(cur);return [...l].sort((a,b)=>
  return `<div class="cm" data-cmi="${i}"><div class="cmh"><span class="cav">${face(c.u,charOf(c.u))}</span>${hid?'<b>[engellendi]</b>':`<button class="who" data-u="${c.u}">${c.u}</button>`}${c.u===cur.user?'<span class="op">Konu sahibi</span>':''}<button class="fold" data-f="${i}" aria-expanded="${!c.shut}">${c.shut?'[+] '+(total(kids)+1)+' yorum gizli':'[–]'}</button></div>
  ${c.shut?'':`<div class="cmb ${depth>4?'flat':''}">${editComment===c?`<form class="eform rform"><input class="field" id="ecinput" value="${esc(c.t)}" maxlength="500" autocomplete="off"><div class="chips"><button class="btn">Kaydet</button><button type="button" class="small" data-ex>Vazgeç</button></div></form>`:`<div class="cmt">${hid?'<span class="mute">Bu yorum gizlendi.</span>':esc(c.t)}</div>`}<div class="cma"><button data-c="${i}" data-d="1" class="${c.v===1?'on':''}" aria-label="Beğen">▲</button><b>${c.s}</b><button data-c="${i}" data-d="-1" class="${c.v===-1?'on':''}" aria-label="Beğenme">▼</button>${canRep?`<button data-r="${i}">↩ Yanıtla</button>`:''}</div>${thread(kids,depth+1)}</div>`}</div>`}).join('')}
 function comments(){nodes=[];const top=$('#clist').scrollTop;$('#clist').innerHTML=thread(cur.comments,0)||'<span class="mute">İlk yorumu sen yaz.</span>';$('#clist').scrollTop=top}
-const mk=t=>({u:me.nick,t,s:1,v:1,r:[]});
+const mk=t=>({u:me.nick,t,s:1,v:1,r:[],p:1});
 $('#clist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.u){openProfile(d.u,cur.id);return}
  if(d.c){vote(nodes[d.c],+d.d,'v');comments()}
  if(d.f){nodes[d.f].shut=!nodes[d.f].shut;comments()}
  if(d.r){replyTo=nodes[d.r];editComment=null;comments();$('#cinput').focus()}
  if(d.ce){editComment=nodes[d.ce];replyTo=null;comments();$('#ecinput').focus()}
- if(d.cd){removeComment(cur.comments,nodes[d.cd]);comments();redraw();say('Yorum silindi')}
- if(d.cr){const cm=nodes[d.cr];openReport({user:cm.u,kind:'Yorum',text:cm.t})}
+ if(d.cd){const dn=nodes[d.cd];removeComment(cur.comments,dn);window.sb&&sb.delComment(dn);comments();redraw();say('Yorum silindi')}
+ if(d.cr){const cm=nodes[d.cr];openReport({user:cm.u,kind:'Yorum',text:cm.t,id:cm.id})}
  if(d.cb){const u=nodes[d.cb].u;blocked.add(u);friends.delete(u);follows.delete(u);comments();redraw();say(u+' engellendi')}
  if('ex' in d){editComment=null;comments()}
  if('x' in d){replyTo=null;comments()}};
 $('#clist').onsubmit=e=>{e.preventDefault();
- if(e.target.classList.contains('eform')){const t=$('#ecinput').value.trim();if(!t||!editComment)return;editComment.t=t;editComment=null;comments();return}
+ if(e.target.classList.contains('eform')){const t=$('#ecinput').value.trim();if(!t||!editComment)return;editComment.t=t;window.sb&&sb.editComment(editComment);editComment=null;comments();return}
  const t=$('#rinput').value.trim();if(!t||!replyTo)return;{const c=mk(t),pr=replyTo;(pr.r=pr.r||[]).push(c);window.sb&&sb.comment(cur,pr,c)}replyTo=null;comments();redraw()};
 $('#close').onclick=()=>{$('#sheet').hidden=true;redraw()};
 $('#cform').onsubmit=e=>{e.preventDefault();const t=$('#cinput').value.trim();if(!t)return;{const c=mk(t),pr=replyTo;if(pr){(pr.r=pr.r||[]).push(c)}else cur.comments.push(c);window.sb&&sb.comment(cur,pr||null,c);replyTo=null}$('#cinput').value='';comments();redraw()};
@@ -864,8 +973,8 @@ $('#feed').onclick=e=>{const o=e.target.closest('[data-o]');if(o){order=o.datase
  if(a==='menu'){menuOpenId=menuOpenId===x.id?null:x.id;redraw();return}
  if(a==='editTopic'){menuOpenId=null;editTopicId=x.id;redraw();return}
  if(a==='cancelEdit'){editTopicId=null;redraw();return}
- if(a==='saveEdit'){const val=$('#editTopicInput').value.trim();if(!val)return say('Konu metni boş olamaz');x.text=val;x.cat=guessCat(val);editTopicId=null;feed();say('Konu güncellendi');return}
- if(a==='delTopic'){x.gone=true;menuOpenId=null;feed();say('Konu silindi');return}
+ if(a==='saveEdit'){const val=$('#editTopicInput').value.trim();if(!val)return say('Konu metni boş olamaz');x.text=val;editTopicId=null;window.sb&&sb.edit(x);feed();say('Konu güncellendi');return}
+ if(a==='delTopic'){x.gone=true;window.sb&&sb.delTopic(x);menuOpenId=null;feed();say('Konu silindi');return}
  if(a==='muteu'){menuOpenId=null;mutedUsers.add(u);feed();say(u+' sessize alındı');return}
  if(a==='up'||a==='down'){vote(x,a==='up'?1:-1,'vote');redraw()}
  if(a==='poll'&&x.poll.v===null){x.poll.v=+b.dataset.i;x.poll.o[x.poll.v][1]++;window.sb&&sb.poll(x);redraw();if(cur===x&&!$('#sheet').hidden)$('#spoll').innerHTML='<div class="poll-heading">ANKET</div>'+pollMarkup(x,Infinity)}
@@ -875,7 +984,7 @@ $('#feed').onclick=e=>{const o=e.target.closest('[data-o]');if(o){order=o.datase
  if(a==='share'){(navigator.clipboard?navigator.clipboard.writeText(x.text):Promise.reject()).then(()=>say('Konu kopyalandı'),()=>say('Kopyalanamadı'))}
  if(a==='follow'){follows.has(u)?follows.delete(u):follows.add(u);tab==='follow'?feed():redraw()}
  if(a==='friend'){friends.has(u)?friends.delete(u):friends.add(u);redraw();say(friends.has(u)?'Arkadaş eklendi':'Arkadaşlıktan çıkarıldı')}
- if(a==='report'){menuOpenId=null;redraw();openReport({user:u,kind:'Konu',text:x.text})}
+ if(a==='report'){menuOpenId=null;redraw();openReport({user:u,kind:'Konu',text:x.text,id:x.id})}
  if(a==='block'){blocked.add(u);friends.delete(u);follows.delete(u);feed();say(u+' engellendi')}
  if(a==='dm'){chats[u]=chats[u]||[];open=u;go('inbox')}};
 function setTab(t){tab=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
@@ -902,14 +1011,14 @@ const optSel=(k,opts)=>`<select class="field" data-sel="${k}">${opts.map(([v,l])
 const setPages={account:['👤','Hesap','Profil, bölge, çıkış, hesap silme'],privacy:['🔒','Gizlilik','Mesaj, konu, yorum, engellenenler'],notify:['🔔','Bildirim ayarları','Beğeni, yorum, takip, sessiz saatler'],security:['🛡️','Güvenlik','Şifre, iki aşamalı doğrulama, cihazlar'],view:['🎨','Görünüm','Tema, yazı boyutu, akış'],help:['💬','Yardım ve destek','Sorun bildir, şikâyet, yardım merkezi']};
 const setBody={
 account:()=>`<div class="box"><b>Profil fotoğrafı</b><div class="row"><div class="av xl">${face(me.nick,me.char)}</div><div class="chips"><button class="btn" data-pick>${me.photo?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${me.photo?'<button class="small" data-edit>Yeniden kırp</button><button class="small" data-nophoto>Kaldır</button>':''}</div></div><input type="file" id="photo" accept="image/*" hidden><span class="mute">Yüzün ya da seni tanıtan bir ayrıntı anonimliğini bozabilir.</span><b>Kapak fotoğrafı</b><button type="button" class="cvprev" data-cover style="${coverCss(me.cover)}" aria-label="Kapağı değiştir"><span>🎨 Kapağı değiştir</span></button><b>Karakterin</b>${FG.editor(me.char)}<label for="bio"><b>Hakkında</b></label><input class="field" id="bio" maxlength="120" placeholder="Kısa bir tanıtım" value="${esc(me.bio)}"><b>Bölgen</b>${sel('m',me.il,me.ilce)}</div>
-<div class="box"><b>Oturum</b><div class="mute">Takma ad: ${me.nick} (değiştirilemez). Adın başkalarına görünmez.</div><button class="small" data-out>Çıkış yap</button><button class="small" data-reset>${sure?'Emin misin? Tüm demo verisi sıfırlansın':'Demoyu sıfırla'}</button></div>
+<div class="box"><b>Oturum</b><div class="mute">Takma ad: ${me.nick} (değiştirilemez). Adın başkalarına görünmez.</div><button class="small" data-out>Çıkış yap</button></div>
 <div class="box"><b>Hesabı sil</b><span class="mute">Profilin, konuların, yorumların ve mesajların silinir. Bu işlem geri alınamaz. Yasal olarak saklanması gereken kayıtlar süresi dolunca silinir.</span>${delAsk?'<b>Hesabını kalıcı olarak silmek istiyor musun?</b><div class="chips"><button class="small danger" data-delyes>Evet, hesabımı sil</button><button class="small" data-delno>Vazgeç</button></div>':'<button class="small danger" data-del>Hesabımı sil</button>'}</div>`,
-privacy:()=>`<div class="box"><b>Etkileşim ve görünürlük</b><label class="set-col"><span>Kimler bana mesaj gönderebilir?</span>${optSel('whoMsg',[['all','Herkes (takipleşmeyenler onaya düşer)'],['friends','Yalnızca karşılıklı takipleştiklerim'],['none','Kimse']])}</label><label class="set-col"><span>Kimler konularımı görebilir?</span>${optSel('whoTopic',[['all','Herkes'],['followers','Yalnızca takipçilerim']])}</label><label class="set-col"><span>Kimler yorum yapabilir?</span>${optSel('whoComment',[['all','Herkes'],['followers','Yalnızca takipçilerim'],['friends','Yalnızca karşılıklı takipleştiklerim'],['none','Kimse']])}</label>${sw('showOnline','Çevrimiçi durumumu göster')}${sw('receipts','Okundu bilgisini göster')}${sw('showRegion','Profilimde bölgem görünsün')}</div>
+privacy:()=>`<div class="box"><b>Etkileşim ve görünürlük</b><label class="set-col"><span>Kimler bana mesaj gönderebilir?</span>${optSel('whoMsg',[['all','Herkes (takipleşmeyenler onaya düşer)'],['friends','Yalnızca karşılıklı takipleştiklerim'],['none','Kimse']])}</label><label class="set-col"><span>Kimler konularımı görebilir?</span>${optSel('whoTopic',[['all','Herkes'],['followers','Yalnızca takipçilerim'],['friends','Yalnızca karşılıklı takipleştiklerim']])}</label><label class="set-col"><span>Kimler yorum yapabilir?</span>${optSel('whoComment',[['all','Herkes'],['followers','Yalnızca takipçilerim'],['friends','Yalnızca karşılıklı takipleştiklerim'],['none','Kimse']])}</label>${sw('showRegion','Profilimde bölgem görünsün')}</div>
 <div class="box"><b>Engellenen ve sessize alınan kişiler</b><span class="mute">Sessize alınan kişilerin konuları akışında gizlenir.</span><div class="row"><input class="field" id="muser" maxlength="20" placeholder="Kullanıcı adı (ör. fig008)" aria-label="Sessize alınacak kullanıcı"><button class="btn" data-muteuser>Sessize al</button></div><div class="chips">${[...mutedUsers].map(u=>`<button class="small" data-unmuteuser="${esc(u)}">${esc(u)} (sessiz) ✕</button>`).join('')||'<span class="mute">Sessize alınan kişi yok.</span>'}</div><b>Engellenenler</b><div class="chips">${[...blocked].map(u=>`<button class="small" data-un="${u}">${u}: engeli kaldır</button>`).join('')||'<span class="mute">Engellenen kişi yok.</span>'}</div></div>
 <div class="box"><b>Sessize alınan kelimeler</b><span class="mute">Bu kelimeleri içeren konular akışında ve ilçe listesinde gizlenir.</span><div class="row"><input class="field" id="mword" maxlength="30" placeholder="Kelime yaz" aria-label="Sessize alınacak kelime"><button class="btn" data-mute>Ekle</button></div><div class="chips">${[...muted].map(w=>`<button class="small" data-unmute="${esc(w)}" aria-label="${esc(w)} kelimesini kaldır">${esc(w)} ✕</button>`).join('')||'<span class="mute">Henüz kelime yok.</span>'}</div></div>`,
 notify:()=>`<div class="box"><b>Bildirim ayarları</b>${sw('nLike','Beğeni bildirimleri')}${sw('nComment','Yorum ve yanıt bildirimleri')}${sw('nFollow','Takip bildirimleri')}${sw('nMsg','Mesaj bildirimleri')}${sw('nPopular','Bölgesel gündem bildirimleri')}</div>
 <div class="box"><b>Bildirimleri sessize alma saatleri</b>${sw('quiet','Belirli saatlerde bildirimleri sessize al')}<div class="row"><label for="qFrom">Başlangıç</label><input class="field" type="time" id="qFrom" value="${me.qFrom}"></div><div class="row"><label for="qTo">Bitiş</label><input class="field" type="time" id="qTo" value="${me.qTo}"></div></div>
-<span class="mute">Demo: tercihler kaydedilir ama bildirim gönderilmez.</span>`,
+<span class="mute">Tercihler hesabına kaydedilir. Bildirimler uygulama içinde görünür.</span>`,
 security:()=>`<div class="box"><b>Şifre değiştirme</b><input class="field" type="password" id="secOldPass" placeholder="Mevcut şifre" aria-label="Mevcut şifre"><input class="field" type="password" id="secNewPass" placeholder="Yeni şifre (en az 6 karakter)" aria-label="Yeni şifre"><input class="field" type="password" id="secConfirmPass" placeholder="Yeni şifre (tekrar)" aria-label="Yeni şifre tekrar"><button class="btn" data-chpass>Şifreyi güncelle</button></div>
 <div class="box"><b>İki aşamalı doğrulama</b>${sw('twoFactor','İki aşamalı doğrulama')}${me.twoFactor?`<label class="set-col"><span>Doğrulama yöntemi</span>${optSel('twoFactorMethod',[['SMS ile doğrulama','SMS ile doğrulama'],['Doğrulayıcı uygulama','Doğrulayıcı uygulama'],['E-posta kodu','E-posta kodu']])}</label>`:'<span class="mute">Hesabını ekstra bir doğrulama adımıyla koru.</span>'}</div>
 <div class="box"><b>Giriş yapılan cihazlar</b>${devices.map(d=>`<div class="dev-row"><div><b>${esc(d.name)}</b><div class="mute">${esc(d.loc)} · ${esc(d.when)}</div></div>${d.cur?'<span class="mute">Bu cihaz</span>':`<button class="small" data-kickdev="${d.id}">Çıkış</button>`}</div>`).join('')}${devices.some(d=>!d.cur)?`<button class="small danger" data-kickall>Diğer cihazlardan çıkış yap</button>`:'<span class="mute">Başka aktif cihaz yok.</span>'}</div>
@@ -920,7 +1029,7 @@ help:()=>`<div class="box"><b>Sorun bildir</b><label for="stopic">Konu</label><s
 <div class="box"><b>Taleplerim</b>${tickets.map(t=>`<div><b>${t.topic}</b> <span class="mute">${t.time} · Alındı (demo)</span><div style="overflow-wrap:anywhere">${esc(t.text)}</div></div>`).join('')||'<span class="mute">Henüz talebin yok.</span>'}</div>
 <div class="box"><b>Yardım merkezi</b><details class="faq"><summary>Takma adım neden değiştirilemiyor?</summary><p>Takma adlar kayıt sırasına göre atanır ve anonimliği korumak için sabit kalır.</p></details><details class="faq"><summary>İl veya ilçemi nasıl değiştiririm?</summary><p>Ayarlar → Hesap → Bölgen bölümünden il ve ilçeni istediğin zaman güncelleyebilirsin.</p></details><details class="faq"><summary>Bir kullanıcıyı nasıl engellerim?</summary><p>Kullanıcının profilinden veya sohbet ekranından Engelle düğmesine dokunabilir, engeli Gizlilik ayarlarından kaldırabilirsin.</p></details></div>
 <div class="box"><b>Kurallar ve yasal metinler</b><div class="chips"><button class="small" data-legal="rules">Topluluk kuralları</button><button class="small" data-legal="privacy">Gizlilik politikası</button><button class="small" data-legal="terms">Kullanım Şartları</button></div></div>
-<div class="box"><b>Uygulama sürümü</b><span class="mute">FiG social · Sürüm 0.2.0 (test)</span></div>`};
+<div class="box"><b>Uygulama sürümü</b><span class="mute">FiG social · Sürüm 1.0</span></div>`};
 const settings=()=>setPage?`<button class="back" data-set=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Ayarlar</span></button><h1>${setPages[setPage][1]}</h1>${setBody[setPage]()}`
 :`<button class="back" data-sub=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Profil</span></button><h1>Ayarlar</h1>${Object.entries(setPages).map(([k,[i,t,d]])=>`<button class="item" data-set="${k}"><div class="av">${i}</div><div><b>${t}</b><div class="mute">${d}</div></div><span class="mute">›</span></button>`).join('')}`;
 function wipeAccount(){list=list.filter(x=>x.user!==me.nick);const clean=l=>l.filter(c=>c.u!==me.nick).map(c=>(c.r&&(c.r=clean(c.r)),c));list.forEach(x=>{x.comments=clean(x.comments);x.saved=false;x.vote=0});
@@ -928,7 +1037,7 @@ function wipeAccount(){list=list.filter(x=>x.user!==me.nick);const clean=l=>l.fi
 function logout(){sub=null;setPage=null;delAsk=false;go('home');$$('.consent input').forEach(c=>c.checked=false);$$('#regDetails .field').forEach(f=>f.value='');$('#rcode').value='';$('#regVerify').hidden=true;$('#regDetails').hidden=false;$('#reg').hidden=false}
 const apply=()=>{$('#app').style.setProperty('--z',me.size);document.body.classList.toggle('light',me.light)};
 let undo=null,img=null,st={z:1,x:0,y:0,rot:0},saved;
-const face=(u,c)=>u===me.nick&&me.photo?`<img src="${me.photo}" alt="Profil fotoğrafın">`:FG.svg(u===me.nick?me.char:FG.of(u,c));
+const PH={};const face=(u,c)=>{const p=u===me.nick?me.photo:PH[u];return p?`<img src="${esc(p)}" alt="Profil fotoğrafı">`:FG.svg(u===me.nick?me.char:FG.of(u,c))};
 const S=560;
 function paint(c,mask){const x=c.getContext('2d'),side=st.rot%2,w=side?img.height:img.width,h=side?img.width:img.height,k=S/Math.min(w,h)*st.z;
  const mx=(w*k-S)/2,my=(h*k-S)/2;st.x=Math.max(-mx,Math.min(mx,st.x));st.y=Math.max(-my,Math.min(my,st.y));
@@ -940,7 +1049,7 @@ function zoomTo(z){z=Math.max(1,Math.min(4,z));const f=z/st.z;st.x*=f;st.y*=f;st
 const tick=m=>{const st=Math.min(m[3]||2,me.receipts?3:2),l=['Gönderildi','İletildi','Okundu'][st-1];return `<span class="tk s${st}" role="img" aria-label="${l}" title="${l}"><svg viewBox="0 0 19 12" aria-hidden="true"><path d="${st>1?'M1 6.5l3.5 3.5L12 2M8 9l1 1L17 2':'M5 6.5l3.5 3.5L16 2'}"/></svg></span>`};
 function advance(u,m,st){if(blocked.has(u))return;m[3]=st;if(view!=='inbox')return;
  if(!open)render();else if(open===u){const e=$$('.bub')[chats[u].indexOf(m)];if(e&&m[0])e.querySelector('.tk').outerHTML=tick(m)}}
-function send(u,t){const m=[1,t,now(),1];m.t=Date.now();chats[u].push(m);window.sb&&sb.send(u,t,m);setTimeout(()=>advance(u,m,2),900);if(direct(u))setTimeout(()=>advance(u,m,3),2600)}
+function send(u,t){const m=[1,t,now(),1];m.t=Date.now();chats[u].push(m);window.sb&&sb.send(u,t,m);setTimeout(()=>advance(u,m,2),300)}
 let prof=null,from=null;
 function openProfile(u,id){from=id;if(u===me.nick){sub=null;go('me')}else{prof=u;go('user');$('#page').scrollTop=0}}
 const userPage=()=>{const u=prof,l=list.filter(x=>x.user===u),b=blocked.has(u),home=l[0];
@@ -948,7 +1057,7 @@ const userPage=()=>{const u=prof,l=list.filter(x=>x.user===u),b=blocked.has(u),h
 const pages={user:userPage,
  search:()=>`<h1>Keşfet</h1><input class="field" id="q" placeholder="Kullanıcı, kelime veya #etiket ara" aria-label="Ara"><div class="pad" id="found" style="padding:0"></div><b>İlçeye göre</b>${sel('s',pick[0],pick[1])}${results()}`,
  upload:()=>`<h1>Konu aç</h1><div class="seg" id="scope"><button type="button" class="on" data-scope="reg">📍 Bölgemde</button><button type="button" data-scope="nat">🇹🇷 Ülke geneli</button><button type="button" data-scope="oth">🗺️ Başka bölge</button></div><div id="othbox" hidden>${sel('n',me.il,me.ilce)}</div><p class="mute" id="natnote" hidden>Ülke geneli konular tüm Türkiye'de görünür. Hakaret, nefret söylemi ve kişileri hedef alan paylaşımlar kaldırılır.</p><div class="whereBox"><span class="mute whereLbl">Kategori</span><select class="field" id="ncat" aria-label="Kategori">${['Genel',...NAT_CATS].map(c=>`<option>${c}</option>`).join('')}</select></div><input class="field" id="ntitle" maxlength="80" placeholder="Başlık" aria-label="Konu başlığı" required autocomplete="off"><textarea class="field" id="text" placeholder="Bölgende neler oluyor? İstediğin kadar yazabilirsin." aria-label="Konu"></textarea><div class="toolrow"><button type="button" class="small poll-toggle" id="pollToggle" aria-expanded="false">＋ Anket ekle</button><button type="button" class="small" id="linkToggle" aria-expanded="false">🔗 Bağlantı ekle</button></div><section id="pollComposer" class="box" hidden><b>Anket seçenekleri</b><div id="pollFields" class="poll-fields"><div class="poll-option"><input class="field poll-option-input" maxlength="40" placeholder="Seçenek 1"><button type="button" class="poll-remove" aria-label="Seçeneği kaldır" disabled>×</button></div><div class="poll-option"><input class="field poll-option-input" maxlength="40" placeholder="Seçenek 2"><button type="button" class="poll-remove" aria-label="Seçeneği kaldır" disabled>×</button></div></div><button type="button" class="small" id="addPollOption">＋ Seçenek ekle</button><span class="mute">İstediğin kadar seçenek ekleyebilirsin.</span></section><section id="linkComposer" class="box" hidden><b>Bağlantı</b><input class="field" id="linkUrl" type="url" inputmode="url" placeholder="https://..." maxlength="200" autocomplete="off" aria-label="Bağlantı adresi"><input class="field" id="linkTitle" maxlength="60" placeholder="Başlık (isteğe bağlı)" aria-label="Bağlantı başlığı"><span class="mute">Yalnızca https:// adresleri kabul edilir. Kısaltılmış adresler (bit.ly gibi) eklenemez.</span></section><input type="checkbox" id="only" hidden aria-hidden="true"><button class="btn" id="pub">Yayınla</button>`,
- inbox:()=>{if(open){const ok=direct(open);return `<div class="row head"><button class="back only" data-back aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="row" style="flex:1;min-width:0"><div class="av">${face(open,charOf(open))}</div><div><b>${open}</b><div class="mute">${me.showOnline&&!blocked.has(open)?'<span class="online-dot"></span>Çevrimiçi · ':''}${mutual(open)?'Karşılıklı takip':'Karşılıklı takip yok'}</div></div></div>${blocked.has(open)?'':`<button class="small" data-block="${open}">Engelle</button>`}</div><span class="mute" style="text-align:center">Mesajlar yalnızca sizin ikinizin görebileceği şekilde saklanır, uçtan uca şifreli değildir.${me.whoMsg==='none'?' (Gizlilik ayarınız: Kimse yeni mesaj gönderemez.)':ok?'':' Onaylanana kadar mesajın istek olarak görünür.'}</span>${chats[open].map((m,i,a)=>`${i&&dkey(mt(a[i-1]))===dkey(mt(m))?'':`<div class="daychip"><span>${dayName(mt(m))}</span></div>`}<div class="bub ${m[0]?'mine':''}">${esc(m[1])}<small>${hm2(mt(m))}${m[0]?' '+tick(m):''}</small></div>`).join('')||'<span class="mute" style="text-align:center">İlk mesajı sen yaz.</span>'}${blocked.has(open)?'<span class="mute">Bu kullanıcı engelli.</span>':'<form class="row send" id="mform"><input class="field" id="msg" placeholder="Mesaj yaz" aria-label="Mesaj" autocomplete="off" maxlength="500"><button class="btn">Gönder</button></form>'}`}
+ inbox:()=>{if(open){const ok=direct(open);return `<div class="row head"><button class="back only" data-back aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="row" style="flex:1;min-width:0"><div class="av">${face(open,charOf(open))}</div><div><b>${open}</b><div class="mute">${mutual(open)?'Karşılıklı takip':'Karşılıklı takip yok'}</div></div></div>${blocked.has(open)?'':`<button class="small" data-block="${open}">Engelle</button>`}</div><span class="mute" style="text-align:center">Mesajlar yalnızca sizin ikinizin görebileceği şekilde saklanır, uçtan uca şifreli değildir.${me.whoMsg==='none'?' (Gizlilik ayarınız: Kimse yeni mesaj gönderemez.)':ok?'':' Onaylanana kadar mesajın istek olarak görünür.'}</span>${chats[open].map((m,i,a)=>`${i&&dkey(mt(a[i-1]))===dkey(mt(m))?'':`<div class="daychip"><span>${dayName(mt(m))}</span></div>`}<div class="bub ${m[0]?'mine':''}">${esc(m[1])}<small>${hm2(mt(m))}${m[0]?' '+tick(m):''}</small></div>`).join('')||'<span class="mute" style="text-align:center">İlk mesajı sen yaz.</span>'}${blocked.has(open)?'<span class="mute">Bu kullanıcı engelli.</span>':'<form class="row send" id="mform"><input class="field" id="msg" placeholder="Mesaj yaz" aria-label="Mesaj" autocomplete="off" maxlength="500"><button class="btn">Gönder</button></form>'}`}
   for(let i=reqs.length-1;i>=0;i--)if(mutual(reqs[i].u)){const r=reqs.splice(i,1)[0];chats[r.u]=chats[r.u]||[[0,r.t,now()]]}
   const rq=reqs.filter(x=>!blocked.has(x.u)),cs=Object.keys(chats).filter(u=>!blocked.has(u));
   return `<h1>Mesajlar</h1><div class="seg"><button data-box="chats" class="${box==='chats'?'on':''}">Sohbetler</button><button data-box="reqs" class="${box==='reqs'?'on':''}">İstekler (${rq.length})</button></div>`+(box==='chats'
@@ -990,13 +1099,13 @@ $('#page').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
  if(d.p){const u=prof,p=d.p;
   if(p==='follow')follows.has(u)?follows.delete(u):follows.add(u);
   if(p==='friend')friends.has(u)?friends.delete(u):friends.add(u);
-  if(p==='report')openReport({user:u,kind:'Kullanıcı',text:u+' kullanıcısı'});
+  if(p==='report')openReport({user:u,kind:'Kullanıcı',text:u});
   if(p==='block'){blocked.add(u);friends.delete(u);follows.delete(u)}
   if(p==='unblock')blocked.delete(u);
   if(p==='dm'){chats[u]=chats[u]||[];open=u;go('inbox')}else render()}
  if('pick' in d)$('#photo').click();
  if('edit' in d)openCrop();
- if('nophoto' in d){me.photo=null;img=null;render()}
+ if('nophoto' in d){me.photo=null;img=null;window.sb&&sb.clearPhoto('photo');render()}
  if(d.fk||d.ftab||d.fready!==undefined||'frnd' in d){const c=FG.pick(d,me.char);if(!d.ftab){me.photo=null;me.char=c;store.set('fig_char',c);list.filter(x=>x.user===me.nick).forEach(x=>x.char=c)}const y=$('#page').scrollTop;render();$('#page').scrollTop=y}
  if(d.msg){open=d.msg;chats[open]=chats[open]||[];go('inbox')}
  if(d.un){blocked.delete(d.un);render()}
@@ -1008,25 +1117,25 @@ $('#page').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
  if(d.ptab){ptab=d.ptab;render()}
  if(d.size){me.size=+d.size;apply();render()}
  if(d.block){blocked.add(d.block);friends.delete(d.block);follows.delete(d.block);open=null;render();say(d.block+' engellendi')}
- if('out' in d)logout();
+ if('out' in d){window.sb&&sb.signOut();return}
  if('set' in d){setPage=d.set||null;sure=delAsk=false;render();$('#page').scrollTop=0}
  if('del' in d){delAsk=true;render()}
  if('delno' in d){delAsk=false;render()}
- if('delyes' in d){wipeAccount();feed();logout();say('Hesabın silindi')}
+ if('delyes' in d){window.sb&&sb.deleteAccount();return}
  if('mute' in d){const w=$('#mword').value.trim().toLocaleLowerCase('tr');if(w.length<2)return say('En az 2 harf yaz');muted.add(w);feed();render()}
  if(d.unmute){muted.delete(d.unmute);feed();render()}
  if('muteuser' in d){const u=$('#muser').value.trim();if(u.length<2)return say('Geçerli bir kullanıcı adı yaz');if(u===me.nick)return say('Kendini sessize alamazsın');mutedUsers.add(u);feed();render();say(u+' sessize alındı')}
  if(d.unmuteuser){mutedUsers.delete(d.unmuteuser);feed();render()}
- if('chpass' in d){const o=$('#secOldPass').value,n=$('#secNewPass').value,c=$('#secConfirmPass').value;if(!o)return say('Mevcut şifreni gir');if(n.length<6)return say('Yeni şifre en az 6 karakter olmalı');if(n!==c)return say('Yeni şifreler eşleşmiyor');$('#secOldPass').value='';$('#secNewPass').value='';$('#secConfirmPass').value='';say('Şifren güncellendi (demo)')}
+ if('chpass' in d){const o=$('#secOldPass').value,n=$('#secNewPass').value,c=$('#secConfirmPass').value;if(!o)return say('Mevcut şifreni gir');if(n.length<6)return say('Yeni şifre en az 6 karakter olmalı');if(n!==c)return say('Yeni şifreler eşleşmiyor');$('#secOldPass').value='';$('#secNewPass').value='';$('#secConfirmPass').value='';window.sb&&sb.chpass(o,n)}
  if(d.kickdev){devices=devices.filter(x=>x.id!==d.kickdev);render();say('Cihaz oturumu kapatıldı')}
  if('kickall' in d){devices=devices.filter(x=>x.cur);render();say('Diğer tüm cihazlardan çıkış yapıldı')}
- if('send' in d){const t=$('#stext').value.trim();if(!t)return say('Önce açıklama yaz');tickets.unshift({topic:$('#stopic').value,text:t,time:now()});topic='Hata bildirimi';render();say('Talebin alındı')}
- if('sendrep' in d){const u=$('#repUser').value.trim();if(!u)return say('Şikâyet edilen kullanıcıyı yaz');userReports.unshift({user:u,reason:$('#repReason').value,text:$('#repText').value.trim(),time:now()});render();say('Şikâyetin alındı')}
+ if('send' in d){const t=$('#stext').value.trim();if(!t)return say('Önce açıklama yaz');tickets.unshift({topic:$('#stopic').value,text:t,time:now()});topic='Hata bildirimi';render();say('Talebin alındı (demo)')}
+ if('sendrep' in d){const u=$('#repUser').value.trim();if(!u)return say('Şikâyet edilen kullanıcıyı yaz');window.sb&&sb.report({user:u,kind:'Kullanıcı',text:u},$('#repReason').value,$('#repText').value.trim());userReports.unshift({user:u,reason:$('#repReason').value,text:$('#repText').value.trim(),time:now()});render();say('Şikâyetin alındı')}
  if('reset' in d){if(sure)location.reload();else{sure=true;render()}}
  if(d.chat){open=d.chat;render()}
  if('back' in d){open=null;render()}
  if(d.ok){const r=reqs.splice(d.ok,1)[0];approved.add(r.u);chats[r.u]=(window.sb&&sb.take(r.u))||[[0,r.t,now()]];box='chats';open=r.u;render()}
- if(d.no){reqs.splice(d.no,1);render()}
+ if(d.no){const rj=reqs.splice(d.no,1)[0];rj&&window.sb&&sb.reject(rj.u);render()}
  if(b.id==='pollToggle'){const box=$('#pollComposer'),show=box.hidden;box.hidden=!show;b.textContent=show?'− Anketi kaldır':'＋ Anket ekle';b.setAttribute('aria-expanded',String(show))}
  if(b.id==='addPollOption'){const fields=$('#pollFields'),n=fields.querySelectorAll('.poll-option').length,item=document.createElement('div');item.className='poll-option';item.innerHTML=`<input class="field poll-option-input" maxlength="40" placeholder="Seçenek ${n+1}" aria-label="Seçenek ${n+1}"><button type="button" class="poll-remove" aria-label="Seçeneği kaldır">×</button>`;fields.append(item);if(n>=2)fields.querySelectorAll('.poll-remove').forEach(btn=>btn.disabled=false);item.querySelector('input').focus()}
  if(b.classList.contains('poll-remove')&&!b.disabled){b.closest('.poll-option').remove();const all=$$('#pollFields .poll-option');all.forEach((el,i)=>{el.querySelector('input').placeholder='Seçenek '+(i+1);el.querySelector('input').setAttribute('aria-label','Seçenek '+(i+1));el.querySelector('.poll-remove').disabled=all.length<=2})}
@@ -1079,7 +1188,7 @@ $('#center').onclick=()=>{st.x=st.y=0;show()};
 $('#rot').onclick=()=>{st.rot=(st.rot+1)%4;st.x=st.y=0;show()};
 $('#rs').onclick=()=>{st={z:1,x:0,y:0,rot:0};show()};
 $('#ccancel').onclick=()=>{if(undo){undo();undo=null}else st=saved;$('#crop').hidden=true};
-$('#csave').onclick=()=>{undo=null;const o=document.createElement('canvas');o.width=o.height=240;paint(o,false);me.photo=o.toDataURL('image/jpeg',.9);$('#crop').hidden=true;render();say('Profil fotoğrafın güncellendi')};
+$('#csave').onclick=()=>{undo=null;const o=document.createElement('canvas');o.width=o.height=240;paint(o,false);me.photo=o.toDataURL('image/jpeg',.9);window.sb&&sb.photo(o,'photo');$('#crop').hidden=true;render();say('Profil fotoğrafın güncellendi')};
 let ended=false,auto;const endSplash=()=>{if(ended)return;ended=true;clearTimeout(auto);const e=$('#splash');e.classList.add('out');setTimeout(()=>e.hidden=true,500)};
 function textBits(el,box,k){const r=el.getBoundingClientRect(),pad=4,w=r.width+pad*2,h=r.height+pad*2,cv=document.createElement('canvas');cv.width=Math.ceil(w*k);cv.height=Math.ceil(h*k);
  const c=cv.getContext('2d',{willReadFrequently:true});c.scale(k,k);
@@ -1217,16 +1326,16 @@ return false};</script>
 <script>
 (()=>{
 const T=Date.now(),m=60000;
-const notes=window._notes=[];
-const unread=()=>notes.filter(n=>!n.read).length;
-const badge=()=>{const n=unread(),b=document.getElementById('nbadge');if(b){b.textContent=n>9?'9+':String(n);b.hidden=!n}};
+const notes=[];
+window.__notes=notes;const unread=()=>notes.filter(n=>!n.read).length;
+const badge=window.__badge=()=>{const n=unread(),b=document.getElementById('nbadge');if(b){b.textContent=n>9?'9+':String(n);b.hidden=!n}};
 const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'az önce':s<3600?Math.floor(s/60)+' dk':s<86400?Math.floor(s/3600)+' sa':Math.floor(s/86400)+' gün'};
-const what={msg:'sana mesaj yazdı',comment:'konuna yorum yaptı',reply:'yorumuna yanıt verdi',follow:'seni takip etti'};
-window._badge=badge;const readAll=()=>{let c=false;notes.forEach(n=>{if(!n.read){n.read=true;c=true}});if(c)badge()};
+const what={msg:'sana mesaj yazdı',comment:'konuna yorum yaptı',reply:'yorumuna yanıt verdi',follow:'seni takip etmeye başladı',gundem:''};
+const readAll=()=>{let c=false;notes.forEach(n=>{if(!n.read){n.read=true;c=true}});if(c)badge()};
 pages.notif=()=>{
  const l=notes.slice();
  const html='<button class="back" data-nback><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Akış</span></button><h1>Bildirimler</h1>'
-  +(l.length?l.map(n=>`<button class="item note${n.read?'':' unread'}" data-note="${esc(n.id)}"><div class="av">${n.type==='like'?'❤️':n.type==='gundem'?'🔥':face(n.who,charOf(n.who))}</div><div><b>${n.type==='like'?n.n+' yeni beğeni aldın':n.type==='gundem'?'Konun Gündem\'e çıktı':esc(n.who)+' '+what[n.type]}</b>${n.text?`<div class="mute">${esc(n.text)}</div>`:''}</div><span class="mute">${ago(n.t)}</span></button>`).join('')+'<button class="small" data-nclear>Tümünü temizle</button>'
+  +(l.length?l.map(n=>`<button class="item note${n.read?'':' unread'}" data-note="${esc(n.id)}"><div class="av">${n.type==='like'?'❤️':n.type==='gundem'?'🔥':face(n.who,charOf(n.who))}</div><div><b>${n.type==='gundem'?'Konun Gündem\'e çıktı':n.type==='like'?n.n+' yeni beğeni aldın':esc(n.who)+' '+what[n.type]}</b>${n.text?`<div class="mute">${esc(n.text)}</div>`:''}</div><span class="mute">${ago(n.t)}</span></button>`).join('')+'<button class="small" data-nclear>Tümünü temizle</button>'
    :'<div class="box"><b>Henüz bildirim yok</b><span class="mute">Biri sana mesaj yazınca, konuna ya da yorumuna cevap verince veya beğenince burada görürsün.</span></div>');
  setTimeout(readAll,0);
  return html};
@@ -1240,7 +1349,7 @@ document.addEventListener('click',e=>{
  if(n.type==='msg'){if(chats[n.who]){open=n.who}else{box='reqs';open=null}go('inbox');return}
  if(n.type==='like'){open=null;sub=null;go('me');return}
  if(n.type==='follow'){openProfile(n.who);return}
- const target=list.find(x=>x.id===n.topicId)||list[0];go('home');if(target)openTopic(target)
+ const target=list.find(x=>x.id===n.topicId);go('home');if(target)openTopic(target)
 },true);
 badge();
 })();
@@ -1461,7 +1570,7 @@ const done=()=>{ov.innerHTML=`<div class="row shead"><button class="back only" d
 ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if('rx' in b.dataset){close();return}
  if(b.dataset.rp!==undefined){const n=$('#repNote')?$('#repNote').value:'';pick=+b.dataset.rp;draw();if($('#repNote'))$('#repNote').value=n;return}
- if('rs' in b.dataset&&pick!==null){userReports.unshift({user:tg.user,reason:tg.kind+' şikâyeti: '+reasons[pick][0],text:($('#repNote').value.trim()||tg.text).slice(0,80),time:now()});done();return}
+ if('rs' in b.dataset&&pick!==null){window.sb&&sb.report(tg,reasons[pick][0],$('#repNote').value.trim());userReports.unshift({user:tg.user,reason:tg.kind+' şikâyeti: '+reasons[pick][0],text:($('#repNote').value.trim()||tg.text).slice(0,80),time:now()});done();return}
  if('rb' in b.dataset){const u=tg.user;blocked.add(u);friends.delete(u);follows.delete(u);close();try{comments()}catch(_){}redraw();say(u+' engellendi')}});
 })();
 </script>
@@ -1546,7 +1655,7 @@ document.addEventListener('click',e=>{
  if(!ov.hidden){const b=e.target.closest('button,a');
   if(e.target===ov||(b&&'lkx' in b.dataset)){closeLk();return}
   if(b&&'lkgo' in b.dataset){setTimeout(closeLk,0);return}
-  if(b&&'lkr' in b.dataset){const x=cx;closeLk();x&&openReport({user:x.user,kind:'Bağlantı',text:x.link.url});return}}
+  if(b&&'lkr' in b.dataset){const x=cx;closeLk();x&&openReport({user:x.user,kind:'Bağlantı',text:x.link.url,id:x.id});return}}
 },true);
 })();
 </script>
@@ -1732,7 +1841,7 @@ const cc=(l)=>l.reduce((n,c)=>n+1+cc(c.r||[]),0);
 let utab='topics',utabFor=null;
 const userComments=u=>{const out=[];const walk=(a,x)=>a.forEach(c=>{if(c.u===u)out.push([x,c]);walk(c.r||[],x)});list.forEach(x=>!x.gone&&walk(x.comments||[],x));return out};
 const countC=u=>{let n=0;const walk=a=>a.forEach(c=>{if(c.u===u)n++;walk(c.r||[])});list.forEach(x=>walk(x.comments||[]));return n};
-pages.user=function(){const u=prof;if(utabFor!==u){utabFor=u;utab='topics'}const ucm=userComments(u),hs=hue2(u),fol=(hs%37)+(follows.has(u)?1:0)+3,fri=(hs%19)+(friends.has(u)?1:0),l=list.filter(x=>x.user===u&&!x.gone),b=blocked.has(u),home=l.find(x=>!x.nat)||l[0];
+pages.user=function(){const u=prof;if(utabFor!==u){utabFor=u;utab='topics'}const ucm=userComments(u),hs=hue2(u),fol=(PFC[u]?PFC[u].followers:0),fri=0,l=list.filter(x=>x.user===u&&!x.gone),b=blocked.has(u),home=l.find(x=>!x.nat)||l[0];
  const hr=homeOf(u),il=hr?hr[0]:null,p=pts(u),rp=il?pts(u,il):p,rk=rank(rp);
  const ni=TH2.findIndex(t=>t[0]>rp),nxt=ni<0?null:TH2[ni],prev=ni<0?TH2[TH2.length-1]:TH2[ni-1];
  const pc=nxt?Math.max(4,Math.round((rp-prev[0])/(nxt[0]-prev[0])*100)):100;
@@ -1740,8 +1849,8 @@ pages.user=function(){const u=prof;if(utabFor!==u){utabFor=u;utab='topics'}const
  const head=`<div class="pf"><div class="pfc" style="--h:${hu}"></div>
  <div class="pfa"><div class="pfav" style="--h:${hu}">${face(u,charOf(u))}</div></div>
  <h1 class="pfn">${esc(u)}</h1>
- <div class="pfm"><span class="pfr">🏅 ${rk}</span><span class="pfl">📍 ${il?esc(hr[1])+' / '+esc(il):'Bölge bilinmiyor'}</span>${me.showOnline&&!b?'<span class="pfl"><span class="online-dot"></span>Çevrimiçi</span>':''}</div>
- <div class="pfs"><div><b>${p}</b><span>Puan</span></div><div><b>${l.length}</b><span>Konu</span></div><div><b>${fol}</b><span>Takipçi</span></div><div><b>${(hs%11)+2}</b><span>Takip</span></div></div>
+ <div class="pfm"><span class="pfr">🏅 ${rk}</span><span class="pfl">📍 ${il?esc(hr[1])+' / '+esc(il):'Bölge bilinmiyor'}</span></div>
+ <div class="pfs"><div><b>${p}</b><span>Puan</span></div><div><b>${l.length}</b><span>Konu</span></div><div><b>${fol}</b><span>Takipçi</span></div><div><b>${PFC[u]?PFC[u].following:0}</b><span>Takip</span></div></div>
  <div class="pfp"><div class="pfpt"><span>${rk}</span><span>${nxt?rp+' / '+nxt[0]+' puan · sıradaki: '+nxt[1]:'En üst rütbede 🎉'}</span></div><div class="pfbar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div></div>
  <div class="chips pfact">${b?`<button class="btn" data-p="unblock">Engeli kaldır</button>`:`<button class="btn" data-p="follow">${follows.has(u)?'Takipte ✓':'Takip et'}</button><button class="small" data-p="dm">Mesaj</button><button class="small" data-p="report">Şikayet</button><button class="small" data-p="block">Engelle</button>`}</div></div>`;
  return `<button class="back" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Akış</span></button>${head}<div class="seg">${[['topics','Konuları ('+l.length+')'],['comments','Yorumları ('+ucm.length+')']].map(t=>`<button data-utab="${t[0]}" class="${utab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>${b?'<span class="mute">Engellediğin için içerikleri gizli.</span>':utab==='topics'?(l.map(row).join('')||'<span class="mute">Henüz konu yok.</span>'):(ucm.map(([x,c])=>`<button class="item" data-open="${x.id}"><div><b>${esc(c.t.length>90?c.t.slice(0,90)+'…':c.t)}</b><div class="mute">${esc(x.head||x.text.slice(0,50))}</div></div></button>`).join('')||'<span class="mute">Henüz yorum yok.</span>')}`};
@@ -1813,7 +1922,7 @@ document.getElementById('kzoom').oninput=e=>setZ(+e.target.value);
 document.getElementById('kcenter').onclick=()=>{x=y=0;show()};
 document.getElementById('kreset').onclick=()=>{x=y=0;z=1;show()};document.getElementById('kfit').onclick=()=>{x=y=0;z=zmin();show()};
 document.getElementById('kcancel').onclick=()=>{document.getElementById('kcrop').hidden=true};
-document.getElementById('ksave').onclick=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;paint(o,o.getContext('2d'));me.coverImg=o.toDataURL('image/jpeg',.85);me.cover='photo';me.coverSt={x,y,z};document.getElementById('kcrop').hidden=true;
+document.getElementById('ksave').onclick=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;paint(o,o.getContext('2d'));me.coverImg=o.toDataURL('image/jpeg',.85);me.cover='photo';window.sb&&sb.photo(o,'cover');me.coverSt={x,y,z};document.getElementById('kcrop').hidden=true;
  const ov=document.getElementById('cvp');if(ov&&!ov.hidden){const d=ov.querySelector('.cvd');if(d){const t=d.scrollTop;ov.hidden=true;document.querySelector('.cvprev')&&0}}
  render();say('Kapak fotoğrafın güncellendi')};
 const file=document.getElementById('kfile');
@@ -1949,335 +2058,454 @@ setTimeout(put,400);
 </style>
 
 <script>
-/* fig social: Supabase bağlantı katmanı. Arayüz kodu olduğu gibi kalır, veri buradan gelir. */
+/* ===== FiG social: Supabase katmanı (demo arayüzünün altına gerçek veri) ===== */
 (()=>{
-'use strict';
-const BASE='https://rhzndgunwobeacscgecy.supabase.co';
-const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJoem5kZ3Vud29iZWFjc2NnZWN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzc4NzUsImV4cCI6MjExMjc1Mzg3NX0.TD89FqnKQ32kBsCuSLEsVC4fyTUXR2SdtMwEZuv97xk';
-const SK='fig_sess2',PK='fig_pending2';
-const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-let S=null;try{S=JSON.parse(ls.get(SK)||'null')}catch(e){}
-const saveS=()=>S?ls.set(SK,JSON.stringify(S)):ls.del(SK);
-const sb=window.sb={chars:{},ready:false};
+const SB_URL='https://rhzndgunwobeacscgecy.supabase.co',KEY='sb_publishable_U1H-JaPT-8XbtAseDuomrg_caEoV_Yx';
+const RK='fig_remember';let REM=true;try{REM=localStorage.getItem(RK)!=='0'}catch(e){}
+const AUTH_STORE={getItem:k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},setItem:(k,v)=>{try{if(REM){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
+const SB=supabase.createClient(SB_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:AUTH_STORE}});
+const MEDIA=SB_URL+'/storage/v1/object/public/profile-media/';
+let uid=null,email='',isAdmin=false,booted=false,booting=false,lastLoad=0;
+const U={byId:{},byNick:{}},PATHS={photo:null,cover:null},RQ={},NR=new Set();
+const SNAP={follows:new Set(),blocked:new Set(),saved:new Set(),me:{},prefs:''};
+window.PFC={};
+const hook={chars:{}};window.sb=hook;
+const errMsg=e=>{const m=(e&&e.message)||'Hata';
+ if(/row-level security|violates/i.test(m))return 'Bu işleme izin yok (susturulmuş, engelli ya da yetkisiz olabilirsin).';
+ if(/rate|too many|limit|çok/i.test(m))return 'Çok hızlı işlem yaptın, biraz bekle.';
+ if(/Failed to fetch|NetworkError/i.test(m))return 'Bağlantı kurulamadı.';
+ return m};
+const fail=e=>say(errMsg(e));
+const COMBY={all:'all',friends:'mutual',followers:'followers',none:'none'},COMBY_R={all:'all',mutual:'friends',followers:'followers',none:'none'};
 
-/* ---------- ağ ---------- */
-async function refresh(){
- const r=await fetch(BASE+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh_token})});
- const d=await r.json().catch(()=>null);
- if(!r.ok||!d||!d.access_token){S=null;saveS();throw Object.assign(new Error('Oturum süresi doldu'),{auth:true})}
- setSess(d)}
-function setSess(d){S={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600),user:d.user||(S&&S.user)};saveS()}
-async function raw(path,o={}){
- const h={apikey:KEY,'Content-Type':'application/json',...(o.headers||{})};
- if(o.auth!==false&&S){if(S.expires_at*1000-Date.now()<60000)await refresh();h.Authorization='Bearer '+S.access_token}
- if(!h.Authorization)h.Authorization='Bearer '+KEY;
- const r=await fetch(BASE+path,{method:o.method||'GET',headers:h,body:o.body===undefined?undefined:JSON.stringify(o.body)});
- const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}
- if(!r.ok)throw Object.assign(new Error((d&&(d.message||d.msg||d.error_description||d.error))||('HTTP '+r.status)),{status:r.status,data:d});
- return d}
-const rest=p=>raw('/rest/v1/'+p);
-const ins=(t,row,ret)=>raw('/rest/v1/'+t,{method:'POST',body:row,headers:{Prefer:ret?'return=representation':'return=minimal'}});
-const upd=(t,f,patch)=>raw('/rest/v1/'+t+'?'+f,{method:'PATCH',body:patch,headers:{Prefer:'return=minimal'}});
-const del=(t,f)=>raw('/rest/v1/'+t+'?'+f,{method:'DELETE',headers:{Prefer:'return=minimal'}});
-async function all(p){const out=[];for(let off=0;off<20000;off+=1000){const rows=await rest(p+(p.includes('?')?'&':'?')+'limit=1000&offset='+off);out.push(...rows);if(rows.length<1000)break}return out}
-const msgOf=e=>{const m=String((e&&e.message)||e);
- if(/row-level security|violates row/i.test(m))return 'Bu işlem şu an yapılamıyor (izin yok, içerik kapalı ya da hesabın kısıtlı)';
- if(/rate|too many|limit/i.test(m))return 'Çok hızlı gidiyorsun, biraz bekle';
- if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'İnternet bağlantısı yok';
- return m}
-const toastErr=e=>{try{say(msgOf(e))}catch(_){}};
+/* ---- kullanıcı önbelleği ---- */
+function putUser(p){if(!p)return;U.byId[p.id]=p;U.byNick[p.nick]=p;hook.chars[p.nick]=(p.avatar&&String(p.avatar).startsWith('f.'))?p.avatar:FG.own(p.nick);
+ if(p.photo)PH[p.nick]=MEDIA+p.photo;else delete PH[p.nick];if(p.il)UP[p.nick]={il:p.il,ilce:p.ilce}}
+async function ensureUsers(ids){ids=[...new Set(ids.filter(Boolean))].filter(i=>!U.byId[i]);if(!ids.length)return;
+ for(let i=0;i<ids.length;i+=100){const {data}=await SB.from('profiles').select('id,nick,avatar,il,ilce,photo,cover,bio').in('id',ids.slice(i,i+100));(data||[]).forEach(putUser)}}
+async function idOf(nick){if(nick===me.nick)return uid;if(U.byNick[nick])return U.byNick[nick].id;
+ const {data}=await SB.from('profiles').select('id,nick,avatar,il,ilce,photo,cover,bio').eq('nick',nick).maybeSingle();if(data){putUser(data);return data.id}return null}
+const nickOf=id=>id===uid?me.nick:(U.byId[id]||{}).nick||'?';
 
-/* ---------- eşlemeler ---------- */
-const uid={},nickOf={};let ME=null;
-const WHOMSG={friends:'mutual',all:'all',none:'none'},WHOMSG_R={mutual:'friends',all:'all',none:'none'};
-const WHOC={friends:'mutual',followers:'followers',all:'all',none:'none'},WHOC_R={mutual:'friends',followers:'followers',all:'all',none:'none'};
-const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
-const walk=(l,fn)=>l.forEach(c=>{fn(c);walk(c.r||[],fn)});
-const tms=s=>Date.parse(s);
-const PREF_KEYS=['bio','size','light','whoTopic','whoComment','nLike','nReply','nPopular','quiet','qFrom','qTo','showOnline','receipts','loginAlerts','cover','photo','twoFactor'];
-let shadow={};
-const snapCfg=()=>JSON.stringify({show_region:!!me.showRegion,who_msg:WHOMSG[me.whoMsg]||'all',notify_comments:!!me.nComment,notify_follows:!!me.nFollow,notify_messages:!!me.nMsg,il:me.il,ilce:me.ilce});
-const snapPrefs=()=>{const o={};PREF_KEYS.forEach(k=>o[k]=me[k]);o.muted=[...muted];o.mutedUsers=[...mutedUsers];return JSON.stringify(o)};
-const prefKey=()=>'fig_prefs_'+(ME||'x');
+/* ---- yerel tercihler (cihazda) ---- */
+const PREF_KEYS=['light','size','whoTopic','whoComment','nLike','nPopular','quiet','qFrom','qTo','loginAlerts'];
+const prefsJson=()=>{const o={};PREF_KEYS.forEach(k=>o[k]=me[k]);o.mutedUsers=[...mutedUsers];o.muted=[...muted];return JSON.stringify(o)};
+function loadPrefs(){try{const o=JSON.parse(localStorage.getItem('fig_prefs_'+uid)||localStorage.getItem('fig_prefs')||'{}');
+ PREF_KEYS.forEach(k=>{if(o[k]!==undefined)me[k]=o[k]});(o.mutedUsers||[]).forEach(u=>mutedUsers.add(u));(o.muted||[]).forEach(w=>muted.add(w))}catch(e){}
+ if(localStorage.getItem('fig_theme')==='dark'&&!localStorage.getItem('fig_prefs_'+uid))me.light=false;
+ me.only=(me.whoTopic==='followers'||me.whoTopic==='friends')}
 
-function mapTopic(r,mineVote,savedSet,pollOpts,pollMine){
- const nick=nickOf[r.author]||'fig???',nat=!!r.national;
- const x={id:Number(r.id),user:nick,char:sb.chars[nick]||'',il:nat?'Türkiye':r.il,ilce:nat?'Türkiye':r.ilce,text:r.body,head:r.title,score:r.score||0,
-  t:tms(r.created_at),vote:mineVote||0,_sv:mineVote||0,saved:savedSet.has(Number(r.id)),only:!!r.followers_only,comments:[],cat:r.category||'Genel',db:true,
-  whoTopic:r.followers_only?'followers':'all',whoComment:WHOC_R[r.comments_by]||'all'};
- if(nat)x.nat=true;
- if(r.link_url)x.link={url:r.link_url,host:hostOf(r.link_url),title:''};
- if(pollOpts&&pollOpts.length){x.pollIds=pollOpts.map(o=>Number(o.id));x.poll={o:pollOpts.map(o=>[o.label,o.votes||0]),v:null};
-  if(pollMine!=null){const i=x.pollIds.indexOf(Number(pollMine));if(i>=0)x.poll.v=i}}
+/* ---- benim bilgilerim ---- */
+async function loadMe(){
+ const [p,s,ad]=await Promise.all([SB.from('profiles').select('id,nick,avatar,il,ilce,photo,cover,bio').eq('id',uid).single(),SB.from('private_settings').select('*').eq('id',uid).single(),SB.rpc('am_i_admin')]);
+ if(p.error)throw p.error;const pr=p.data,st=s.data||{};isAdmin=ad.data===true;putUser(pr);
+ me.nick=pr.nick;me.char=hook.chars[pr.nick];PATHS.photo=pr.photo||null;me.photo=pr.photo?MEDIA+pr.photo:null;
+ PATHS.cover=null;me.coverImg=null;
+ if(pr.cover&&pr.cover.includes('/')){PATHS.cover=pr.cover;me.cover='photo';me.coverImg=MEDIA+pr.cover}else me.cover=pr.cover||undefined;
+ me.bio=pr.bio||'';me.il=st.il||pr.il||null;me.ilce=st.ilce||pr.ilce||null;me.showRegion=st.show_region!==false;
+ me.whoMsg=COMBY_R[st.who_msg]||'all';me.dm=me.whoMsg==='all';
+ me.nComment=me.nReply=st.notify_comments!==false;me.nFollow=st.notify_follows!==false;me.nMsg=st.notify_messages!==false;
+ loadPrefs();apply();
+ const um=(await SB.auth.getUser()).data.user;email=um?um.email:'';
+ if(!st.full_name&&um&&um.user_metadata&&(um.user_metadata.full_name||um.user_metadata.name))
+  SB.from('private_settings').update({full_name:String(um.user_metadata.full_name||um.user_metadata.name).slice(0,80)}).eq('id',uid).then(()=>{});
+ if(isAdmin&&!setPages.admin)setPages.admin=['🛠️','Yönetim','Özet, şikâyetler, kullanıcılar'];
+ snapMe()}
+function snapMe(){SNAP.me={char:me.char,bio:me.bio,il:me.il,ilce:me.ilce,showRegion:me.showRegion,whoMsg:me.whoMsg,nComment:me.nComment,nFollow:me.nFollow,nMsg:me.nMsg,cover:me.cover};SNAP.prefs=prefsJson()}
+
+/* ---- konular, yorumlar ---- */
+async function loadTopics(){
+ const {data:ts,error}=await SB.from('topics').select('id,title,body,il,ilce,national,category,link_url,followers_only,comments_by,score,created_at,author,poll_options(id,label,votes,position)').eq('removed',false).order('created_at',{ascending:false}).limit(300);
+ if(error)throw error;const T0=ts||[],ids=T0.map(t=>t.id);
+ await ensureUsers(T0.map(t=>t.author));
+ const [tv,sv,pv,cm]=await Promise.all([
+  ids.length?SB.from('topic_votes').select('topic_id,value').eq('user_id',uid).in('topic_id',ids):{data:[]},
+  SB.from('saved').select('topic_id').eq('user_id',uid),
+  ids.length?SB.from('poll_votes').select('topic_id,option_id').eq('user_id',uid).in('topic_id',ids):{data:[]},
+  ids.length?SB.from('comments').select('id,topic_id,parent_id,body,score,created_at,author').in('topic_id',ids).eq('removed',false).order('created_at').limit(4000):{data:[]}]);
+ const myv=new Map((tv.data||[]).map(r=>[r.topic_id,r.value])),saved=new Set((sv.data||[]).map(r=>r.topic_id)),myp=new Map((pv.data||[]).map(r=>[r.topic_id,r.option_id]));
+ const cs=cm.data||[];await ensureUsers(cs.map(c=>c.author));
+ const cids=cs.map(c=>c.id),cv=cids.length?await SB.from('comment_votes').select('comment_id,value').eq('user_id',uid).limit(4000):{data:[]};
+ const cmv=new Map((cv.data||[]).map(r=>[r.comment_id,r.value])),nodes=new Map(),byTopic=new Map();
+ cs.forEach(c=>nodes.set(c.id,{id:c.id,u:nickOf(c.author),t:c.body,s:c.score,v:cmv.get(c.id)||0,r:[],p:1,t0:Date.parse(c.created_at),_pid:c.parent_id,_tid:c.topic_id}));
+ nodes.forEach(n=>{const par=n._pid&&nodes.get(n._pid);if(par)par.r.push(n);else{if(!byTopic.has(n._tid))byTopic.set(n._tid,[]);byTopic.get(n._tid).push(n)}});
+ const out=T0.map(t=>topicObj(t,myv,saved,myp,byTopic.get(t.id)||[]));
+ const keep=cur&&!$('#sheet').hidden?cur.id:null;
+ list.length=0;list.push(...out);if(keep)cur=list.find(x=>x.id===keep)||cur;
+ SNAP.saved=new Set(out.filter(x=>x.saved).map(x=>x.id));lastLoad=Date.now()}
+function topicObj(t,myv,saved,myp,comments){
+ const nick=nickOf(t.author),po=(t.poll_options||[]).slice().sort((a,b)=>a.position-b.position);
+ const x={id:t.id,user:nick,char:hook.chars[nick],il:t.national?'Türkiye':t.il,ilce:t.national?'Türkiye':t.ilce,text:t.body,head:t.title,score:t.score,t:Date.parse(t.created_at),
+  vote:myv?myv.get(t.id)||0:0,saved:saved?saved.has(t.id):false,only:!!t.followers_only,whoTopic:t.followers_only?'followers':'all',whoComment:COMBY_R[t.comments_by]||'all',
+  cat:t.category||'Genel',comments:comments||[],db:true};
+ if(t.national)x.nat=true;
+ if(t.link_url){try{x.link={url:t.link_url,host:new URL(t.link_url).hostname.replace(/^www\./,''),title:''}}catch(e){}}
+ if(po.length){const oid=myp?myp.get(t.id):null,vi=oid?po.findIndex(o=>o.id===oid):-1;x.poll={o:po.map(o=>[o.label,o.votes]),ids:po.map(o=>o.id),v:vi>=0?vi:null}}
  return x}
 
-/* ---------- yükleme ---------- */
-async function load(first){
- const me_=ME=S.user.id;
- const q=await Promise.all([
-  all('profiles?select=id,nick,avatar,il,ilce'),
-  rest('private_settings?id=eq.'+me_+'&select=*'),
-  all('topics?select=id,author,national,il,ilce,title,body,category,link_url,followers_only,comments_by,score,created_at&removed=eq.false&order=created_at.desc'),
-  all('poll_options?select=id,topic_id,position,label,votes&order=topic_id,position'),
-  all('poll_votes?select=topic_id,option_id'),
-  all('topic_votes?select=topic_id,value'),
-  all('saved?select=topic_id'),
-  all('comments?select=id,topic_id,parent_id,author,body,score,created_at,removed&removed=eq.false&order=created_at'),
-  all('comment_votes?select=comment_id,value'),
-  all('follows?select=follower,followee'),
-  all('blocks?select=blocked&blocker=eq.'+me_),
-  all('dm_approvals?select=other&owner=eq.'+me_),
-  all('messages?select=id,sender,recipient,body,created_at&order=created_at'),
-  all('notifications?select=id,actor_id,type,topic_id,read,created_at&order=created_at.desc')]);
- const [profs,priv,tops,opts,pvs,tvs,svs,cms,cvs,fols,blks,apps,msgs,nts]=q;
- profs.forEach(p=>{uid[p.nick]=p.id;nickOf[p.id]=p.nick;sb.chars[p.nick]=p.avatar;if(p.il)HOME[p.nick]=[p.il,p.ilce]});
- const mp=profs.find(p=>p.id===me_);if(!mp)throw new Error('Profil bulunamadı');
- const ps=priv[0]||{};
- me.nick=mp.nick;me.il=ps.il||mp.il||me.il;me.ilce=ps.ilce||mp.ilce||me.ilce;
- me.showRegion=ps.show_region!==false;me.whoMsg=WHOMSG_R[ps.who_msg]||'all';me.dm=me.whoMsg==='all';
- me.nComment=me.nReply=ps.notify_comments!==false;me.nFollow=ps.notify_follows!==false;me.nMsg=ps.notify_messages!==false;
- me.char=String(mp.avatar).startsWith('f.')?mp.avatar:FG.own(mp.nick);sb.chars[mp.nick]=me.char;
- if(first){let p={};try{p=JSON.parse(ls.get(prefKey())||'{}')}catch(e){}
-  PREF_KEYS.forEach(k=>{if(p[k]!==undefined)me[k]=p[k]});muted.clear();(p.muted||[]).forEach(w=>muted.add(w));mutedUsers.clear();(p.mutedUsers||[]).forEach(w=>mutedUsers.add(w))}
- me.only=(me.whoTopic==='followers');
- /* konular */
- const tv=new Map(tvs.map(r=>[Number(r.topic_id),r.value])),sv=new Set(svs.map(r=>Number(r.topic_id))),pv=new Map(pvs.map(r=>[Number(r.topic_id),r.option_id]));
- const po=new Map();opts.forEach(o=>{const k=Number(o.topic_id);(po.get(k)||po.set(k,[]).get(k)).push(o)});
- const L=tops.map(r=>mapTopic(r,tv.get(Number(r.id)),sv,po.get(Number(r.id)),pv.get(Number(r.id))));
- const byId=new Map(L.map(x=>[x.id,x]));
- /* yorumlar */
- const cv=new Map(cvs.map(r=>[Number(r.comment_id),r.value])),cn=new Map();
- cms.forEach(r=>{cn.set(Number(r.id),{u:nickOf[r.author]||'fig???',t:r.body,s:r.score||0,v:cv.get(Number(r.id))||0,_sv:cv.get(Number(r.id))||0,r:[],id:Number(r.id),db:true})});
- cms.forEach(r=>{const c=cn.get(Number(r.id));if(r.parent_id!=null){const p=cn.get(Number(r.parent_id));if(p){p.r.push(c);return}}const x=byId.get(Number(r.topic_id));if(x)x.comments.push(c)});
- list.length=0;L.forEach(x=>list.push(x));
- /* takip, engel, onay */
+/* ---- takip, engel, mesaj, bildirim ---- */
+async function loadSocial(){
+ const [fo,bl,ap]=await Promise.all([SB.from('follows').select('follower,followee'),SB.from('blocks').select('blocked').eq('blocker',uid),SB.from('dm_approvals').select('other').eq('owner',uid)]);
+ const fl=fo.data||[];await ensureUsers([...fl.map(r=>r.follower),...fl.map(r=>r.followee),...(bl.data||[]).map(r=>r.blocked),...(ap.data||[]).map(r=>r.other)]);
  follows.clear();followers.clear();blocked.clear();approved.clear();
- fols.forEach(f=>{if(f.follower===me_)follows.add(nickOf[f.followee]);if(f.followee===me_)followers.add(nickOf[f.follower])});
- blks.forEach(b=>blocked.add(nickOf[b.blocked]));apps.forEach(a=>approved.add(nickOf[a.other]));
- friends.clear();follows.forEach(u=>followers.has(u)&&friends.add(u));
- buildMsgs(msgs);
- buildNotes(nts);
- next=1e9;
- snapshot();
- sb.ready=true}
+ fl.forEach(r=>{if(r.follower===uid)follows.add(nickOf(r.followee));else if(r.followee===uid)followers.add(nickOf(r.follower))});
+ (bl.data||[]).forEach(r=>blocked.add(nickOf(r.blocked)));(ap.data||[]).forEach(r=>approved.add(nickOf(r.other)));
+ SNAP.follows=new Set(follows);SNAP.blocked=new Set(blocked)}
+const mkMsg=m=>{const t=Date.parse(m.created_at),a=[m.sender===uid?1:0,m.body,hm2(t),2];a.t=t;return a};
+async function loadMessages(){
+ const {data}=await SB.from('messages').select('id,sender,recipient,body,created_at').order('created_at',{ascending:false}).limit(800);
+ const ms=(data||[]).slice().reverse();await ensureUsers(ms.flatMap(m=>[m.sender,m.recipient]));
+ const by=new Map();ms.forEach(m=>{const o=m.sender===uid?m.recipient:m.sender;if(!by.has(o))by.set(o,[]);by.get(o).push(m)});
+ const keepOpen=open,prevChats=chats;
+ Object.keys(chats).forEach(k=>delete chats[k]);reqs.length=0;Object.keys(RQ).forEach(k=>delete RQ[k]);
+ [...by.entries()].sort((a,b)=>Date.parse(b[1].at(-1).created_at)-Date.parse(a[1].at(-1).created_at)).forEach(([oid,arr])=>{
+  const nick=nickOf(oid),mine=arr.some(m=>m.sender===uid),dir=mutual(nick)||approved.has(nick);
+  if(mine||dir||blocked.has(nick))chats[nick]=arr.map(mkMsg);
+  else{RQ[nick]=arr.map(mkMsg);reqs.push({u:nick,t:arr[0].body})}});
+ if(keepOpen&&!chats[keepOpen])chats[keepOpen]=[]}
+async function loadNotifs(){
+ const {data}=await SB.from('notifications').select('id,type,topic_id,read,created_at,actor_id').order('created_at',{ascending:false}).limit(50);
+ const nn=data||[];await ensureUsers(nn.map(n=>n.actor_id));NR.clear();
+ const N=window.__notes;N.length=0;
+ nn.forEach(n=>{if(n.read)NR.add(n.id);N.push({id:'n'+n.id,db:n.id,t:Date.parse(n.created_at),read:n.read,type:n.type==='message'?'msg':n.type,who:n.actor_id?nickOf(n.actor_id):'',topicId:n.topic_id})});
+ window.__badge&&window.__badge()}
+async function loadMine(){
+ const [pt,fc]=await Promise.all([SB.rpc('points',{p:uid}),SB.rpc('follow_counts',{p:uid})]);
+ const r=Array.isArray(pt.data)?pt.data[0]:pt.data;if(r)PTS[me.nick]={total:r.total,regional:r.regional,rank:r.rank}}
+async function loadProfile(nick){
+ const id=await idOf(nick);if(!id)return;
+ const [pt,fc,tp]=await Promise.all([SB.rpc('points',{p:id}),SB.rpc('follow_counts',{p:id}),
+  SB.from('topics').select('id,title,body,il,ilce,national,category,link_url,followers_only,comments_by,score,created_at,author,poll_options(id,label,votes,position)').eq('author',id).eq('removed',false).order('created_at',{ascending:false}).limit(30)]);
+ const r=Array.isArray(pt.data)?pt.data[0]:pt.data;if(r)PTS[nick]={total:r.total,regional:r.regional,rank:r.rank};
+ const c=Array.isArray(fc.data)?fc.data[0]:fc.data;if(c)PFC[nick]={followers:Number(c.followers),following:Number(c.following)};
+ (tp.data||[]).forEach(t=>{if(!list.some(x=>x.id===t.id))list.push(topicObj(t,null,null,null,[]))});
+ if(view==='user'&&prof===nick)render()}
 
-function buildMsgs(msgs){
- const th={};msgs.forEach(m=>{const mine=m.sender===ME,o=nickOf[mine?m.recipient:m.sender];if(!o)return;(th[o]=th[o]||[]).push({mine,m})});
- Object.keys(chats).forEach(k=>delete chats[k]);reqs.length=0;sb.pending={};
- const order=Object.keys(th).sort((a,b)=>th[b].at(-1).m.created_at.localeCompare(th[a].m.created_at));
- order.forEach(o=>{
-  const arr=th[o].map(({mine,m})=>{const a=[mine?1:0,m.body,hm2(tms(m.created_at)),2];a.t=tms(m.created_at);return a});
-  const iSent=th[o].some(x=>x.mine),direct=(follows.has(o)&&followers.has(o))||approved.has(o);
-  if(!iSent&&!direct&&!blocked.has(o)){reqs.push({u:o,t:th[o][0].m.body});sb.pending[o]=arr}
-  else chats[o]=arr})}
-sb.take=u=>{const a=sb.pending&&sb.pending[u];if(a){delete sb.pending[u];return a}return null};
-function buildNotes(nts){
- const W={message:'msg',comment:'comment',reply:'reply',follow:'follow',gundem:'gundem'};
- window._notes.length=0;
- nts.forEach(n=>window._notes.push({id:'n'+n.id,t:tms(n.created_at),read:!!n.read,type:W[n.type]||'comment',who:n.actor_id?nickOf[n.actor_id]:'',topicId:n.topic_id==null?undefined:Number(n.topic_id)}));
- window._badge&&window._badge()}
+/* ---- yazma kancaları ---- */
+const chain=(o,fn)=>{o._q=(o._q||Promise.resolve()).then(fn).catch(fail);return o._q};
+hook.post=x=>{x.db=true;x._ready=(async()=>{
+  const row={title:(x.head||x.text).slice(0,80),body:x.text,national:!!x.nat,category:(x.cat||'Genel').slice(0,30),followers_only:!!x.only,comments_by:COMBY[x.whoComment||'all']||'all',link_url:x.link?x.link.url:null,il:x.nat?null:x.il,ilce:x.nat?null:x.ilce};
+  const {data,error}=await SB.from('topics').insert(row).select('id').single();
+  if(error){const i=list.indexOf(x);if(i>=0)list.splice(i,1);fail(error);if(view==='home')feed();throw error}
+  x.id=data.id;x.db=true;
+  if(x.poll){const {error:e2}=await SB.from('poll_options').insert(x.poll.o.map((o,i)=>({topic_id:x.id,position:i,label:o[0].slice(0,40)})));
+   if(e2)fail(e2);else{const {data:po}=await SB.from('poll_options').select('id,position').eq('topic_id',x.id).order('position');x.poll.ids=(po||[]).map(o=>o.id)}}
+  if(view==='home')feed()})().catch(()=>{});return x._ready};
+hook.vote=(o,kind)=>{const tbl=kind==='post'?'topic_votes':'comment_votes',col=kind==='post'?'topic_id':'comment_id',val=kind==='post'?o.vote:o.v;
+ chain(o,async()=>{if(o._ready)await o._ready;if(!o.id||o.id<0)return;
+  await SB.from(tbl).delete().eq(col,o.id).eq('user_id',uid);
+  if(val){const {error}=await SB.from(tbl).insert({[col]:o.id,value:val});if(error)throw error}})};
+hook.comment=(topic,parent,c)=>{c._ready=(async()=>{
+  if(parent&&parent._ready)await parent._ready;if(topic._ready)await topic._ready;
+  const {data,error}=await SB.from('comments').insert({topic_id:topic.id,parent_id:parent?parent.id:null,body:c.t}).select('id').single();
+  if(error){removeComment(topic.comments,c);fail(error);try{comments();redraw()}catch(e){}throw error}
+  c.id=data.id;await SB.from('comment_votes').insert({comment_id:c.id,value:1})})().catch(()=>{});return c._ready};
+hook.poll=x=>{(async()=>{if(x._ready)await x._ready;const oid=x.poll.ids&&x.poll.ids[x.poll.v];if(!oid||!x.id||x.id<0)return;
+  const {error}=await SB.from('poll_votes').insert({topic_id:x.id,option_id:oid});
+  if(error){x.poll.o[x.poll.v][1]--;x.poll.v=null;fail(error);redraw()}})()};
+hook.send=(nick,text,m)=>{(async()=>{const id=await idOf(nick);if(!id)throw new Error('Kullanıcı bulunamadı');
+  const {error}=await SB.from('messages').insert({recipient:id,body:text});if(error)throw error})().catch(e=>{const a=chats[nick];if(a){const i=a.indexOf(m);if(i>=0)a.splice(i,1)}fail(e);if(view==='inbox')render()})};
+hook.take=nick=>{const a=RQ[nick]||null;idOf(nick).then(id=>{if(id)SB.from('dm_approvals').insert({owner:uid,other:id}).then(r=>{if(r.error)fail(r.error)})});delete RQ[nick];return a};
+hook.reject=nick=>{idOf(nick).then(id=>{if(id)SB.from('messages').delete().eq('sender',id).eq('recipient',uid).then(r=>{if(r.error)fail(r.error)})});delete RQ[nick]};
+hook.pull=async()=>{try{await Promise.all([loadTopics(),(syncing||socialDirty())?null:loadSocial()]);await loadMessages();await loadNotifs()}catch(e){fail(e)}
+  if(view==='home')feed();else try{render()}catch(e){}};
+hook.edit=x=>{SB.from('topics').update({body:x.text}).eq('id',x.id).then(r=>{if(r.error)fail(r.error)})};
+hook.delTopic=x=>{SB.from('topics').delete().eq('id',x.id).then(r=>{if(r.error)fail(r.error);else say('Konu silindi')})};
+hook.editComment=c=>{if(c.id)SB.from('comments').update({body:c.t}).eq('id',c.id).then(r=>{if(r.error)fail(r.error)})};
+hook.delComment=c=>{(async()=>{if(c._ready)await c._ready;if(c.id)await SB.from('comments').delete().eq('id',c.id)})().catch(fail)};
+hook.report=(tg,reason,note)=>{(async()=>{
+  const map={'Konu':'topic','Bağlantı':'topic','Yorum':'comment','Kullanıcı':'user'},type=map[tg.kind]||'topic';
+  let id=tg.id;if(type==='user')id=await idOf(tg.user);if(!id){say('Şikâyet gönderilemedi');return}
+  const {error}=await SB.from('reports').insert({target_type:type,target_id:String(id),reason:(reason+(note?': '+note:'')).slice(0,500)});if(error)fail(error)})()};
+hook.photo=(canvas,kind)=>{canvas.toBlob(async b=>{try{
+  if(!b)throw new Error('Görsel hazırlanamadı');
+  const path=uid+'/'+kind+'-'+Date.now()+'.jpg';
+  const up=await SB.storage.from('profile-media').upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
+  const {error}=await SB.from('profiles').update({[kind]:path}).eq('id',uid);if(error){await SB.storage.from('profile-media').remove([path]);throw error}
+  const old=PATHS[kind];PATHS[kind]=path;if(old)SB.storage.from('profile-media').remove([old]);
+  if(kind==='photo'){me.photo=MEDIA+path}else{me.coverImg=MEDIA+path;me.cover='photo';SNAP.me.cover='photo'}
+  putUser(Object.assign({},U.byId[uid],{[kind]:path}));
+  if(view==='me')render()}catch(e){fail(e)}},'image/jpeg',.9)};
+hook.clearPhoto=kind=>{(async()=>{const old=PATHS[kind];const {error}=await SB.from('profiles').update({[kind]:null}).eq('id',uid);if(error)throw error;PATHS[kind]=null;if(old)SB.storage.from('profile-media').remove([old])})().catch(fail)};
+hook.deleteAccount=async()=>{const {error}=await SB.rpc('delete_my_account');if(error)return fail(error);await SB.auth.signOut().catch(()=>{});localStorage.removeItem('fig_prefs_'+uid);location.reload()};
+hook.signOut=async()=>{await SB.auth.signOut().catch(()=>{});location.reload()};
+hook.chpass=async(oldp,newp)=>{try{
+  const u=(await SB.auth.getUser()).data.user;
+  if(u&&u.app_metadata&&u.app_metadata.provider==='email'){const r=await SB.auth.signInWithPassword({email:u.email,password:oldp});if(r.error)return say('Mevcut şifre yanlış')}
+  const {error}=await SB.auth.updateUser({password:newp});if(error)return fail(error);say('Şifren güncellendi')}catch(e){fail(e)}};
 
-/* ---------- farkları sunucuya yaz ---------- */
-function snapshot(){
- const tp={},cm={};
- list.forEach(x=>{if(!x.db)return;tp[x.id]={saved:!!x.saved,text:x.text,gone:!!x.gone};walk(x.comments,c=>{if(c.id)cm[c.id]={t:c.t,u:c.u}})});
- shadow={tp,cm,follows:new Set(follows),blocked:new Set(blocked),approved:new Set(approved),reqs:new Set(reqs.map(r=>r.u)),
-  notes:Object.fromEntries(window._notes.map(n=>[n.id,n.read])),cfg:snapCfg(),char:me.char,prefs:snapPrefs(),nrep:userReports.length,ntick:tickets.length}}
-let chain=Promise.resolve(),timer=null;
-const enqueue=fn=>{chain=chain.then(fn).catch(e=>{if(e&&e.auth)relogin();else toastErr(e)});return chain};
-const queueSync=()=>{if(!sb.ready)return;clearTimeout(timer);timer=setTimeout(()=>enqueue(doSync),180)};
-async function doSync(){
- if(!sb.ready||!S)return;
- const me_=ME,idOf=u=>uid[u];
- /* kaydedilen, silinen, düzenlenen konular */
- for(const x of list){if(!x.db)continue;const s=shadow.tp[x.id];if(!s)continue;
-  try{
-   if(x.saved!==s.saved){x.saved?await ins('saved',{topic_id:x.id}):await del('saved','topic_id=eq.'+x.id+'&user_id=eq.'+me_);s.saved=x.saved}
-   if(x.gone&&!s.gone){await del('topics','id=eq.'+x.id);s.gone=true}
-   else if(!x.gone&&x.text!==s.text&&x.user===me.nick){const b=String(x.text).slice(0,5000),p={body:b};if(!x.head)p.title=b.slice(0,80);await upd('topics','id=eq.'+x.id,p);s.text=x.text}
-  }catch(e){toastErr(e);x.saved=s.saved}}
- /* yorum düzenleme ve silme */
- const live={};list.forEach(x=>{if(x.db)walk(x.comments,c=>{if(c.id)live[c.id]=c})});
- for(const id of Object.keys(shadow.cm).sort((a,b)=>b-a)){const c=live[id],s=shadow.cm[id];
-  try{
-   if(!c){await del('comments','id=eq.'+id);delete shadow.cm[id]}
-   else if(c.t!==s.t&&c.u===me.nick){await upd('comments','id=eq.'+id,{body:String(c.t).slice(0,500)});s.t=c.t}
-  }catch(e){toastErr(e);if(c)c.t=s.t}}
- /* takip */
- for(const u of follows)if(!shadow.follows.has(u)&&idOf(u)){try{await ins('follows',{follower:me_,followee:idOf(u)});shadow.follows.add(u)}catch(e){toastErr(e);follows.delete(u)}}
- for(const u of [...shadow.follows])if(!follows.has(u)&&idOf(u)){try{await del('follows','follower=eq.'+me_+'&followee=eq.'+idOf(u));shadow.follows.delete(u)}catch(e){toastErr(e);follows.add(u)}}
- /* engel */
- for(const u of blocked)if(!shadow.blocked.has(u)&&idOf(u)){try{await ins('blocks',{blocker:me_,blocked:idOf(u)});shadow.blocked.add(u)}catch(e){toastErr(e);blocked.delete(u)}}
- for(const u of [...shadow.blocked])if(!blocked.has(u)&&idOf(u)){try{await del('blocks','blocker=eq.'+me_+'&blocked=eq.'+idOf(u));shadow.blocked.delete(u)}catch(e){toastErr(e);blocked.add(u)}}
- /* mesaj isteği onayla/reddet */
- for(const u of approved)if(!shadow.approved.has(u)&&idOf(u)){try{await ins('dm_approvals',{owner:me_,other:idOf(u)});shadow.approved.add(u)}catch(e){toastErr(e)}}
- const nowReqs=new Set(reqs.map(r=>r.u));
- for(const u of [...shadow.reqs])if(!nowReqs.has(u)){shadow.reqs.delete(u);if(!approved.has(u)&&idOf(u)){try{await del('messages','sender=eq.'+idOf(u)+'&recipient=eq.'+me_)}catch(e){toastErr(e)}}}
- shadow.reqs=nowReqs;
- friends.clear();follows.forEach(u=>followers.has(u)&&friends.add(u));
- /* bildirimler */
- const ids=new Set(window._notes.map(n=>n.id));
- for(const n of window._notes){if(shadow.notes[n.id]===false&&n.read){try{await upd('notifications','id=eq.'+n.id.slice(1),{read:true});shadow.notes[n.id]=true}catch(e){}}}
- for(const id of Object.keys(shadow.notes))if(!ids.has(id)){try{await del('notifications','id=eq.'+id.slice(1))}catch(e){}delete shadow.notes[id]}
- /* ayarlar ve karakter */
- const cfg=snapCfg();
- if(cfg!==shadow.cfg){try{const c=JSON.parse(cfg);await upd('private_settings','id=eq.'+me_,c);shadow.cfg=cfg}catch(e){toastErr(e)}}
- if(me.char!==shadow.char){try{await upd('profiles','id=eq.'+me_,{avatar:me.char});sb.chars[me.nick]=me.char;shadow.char=me.char}catch(e){toastErr(e)}}
- const pr=snapPrefs();if(pr!==shadow.prefs){ls.set(prefKey(),pr);shadow.prefs=pr}
- /* şikâyetler ve destek talepleri */
- {const k=userReports.length-shadow.nrep;if(k>0){const nw=userReports.slice(0,k).reverse();shadow.nrep=userReports.length;for(const r of nw)await sendReport(r)}else shadow.nrep=userReports.length}
- {const k=tickets.length-shadow.ntick;if(k>0){const nw=tickets.slice(0,k).reverse();shadow.ntick=tickets.length;
-  for(const t of nw){try{await ins('reports',{target_type:'user',target_id:me_,reason:('[Destek: '+t.topic+'] '+t.text).slice(0,500)})}catch(e){toastErr(e)}}}else shadow.ntick=tickets.length}
-}
-let lastTarget=null;
-const _or=window.openReport;window.openReport=t=>{lastTarget=t;return _or(t)};
-async function sendReport(r){
- let type='user',id=uid[r.user]||ME,t=lastTarget;
- if(t&&t.user===r.user&&String(r.reason).startsWith(t.kind)){
-  if(t.kind==='Konu'||t.kind==='Bağlantı'){const x=list.find(y=>y.user===t.user&&(y.text===t.text||(y.link&&y.link.url===t.text)));if(x&&x.db){type='topic';id=x.id}}
-  else if(t.kind==='Yorum'){let f=null;list.forEach(y=>walk(y.comments,c=>{if(c.u===t.user&&c.t===t.text&&c.id)f=c}));if(f){type='comment';id=f.id}}}
- try{await ins('reports',{target_type:type,target_id:String(id),reason:(r.reason+(r.text?' | '+r.text:'')).slice(0,500)})}catch(e){toastErr(e)}}
-
-/* ---------- arayüz kancaları ---------- */
-sb.post=x=>enqueue(async()=>{
+/* ---- değişiklik eşitleme (takip, engel, kayıt, profil, ayarlar) ---- */
+let syncing=false;
+async function syncTick(){
+ if(!uid||!booted||syncing)return;syncing=true;
  try{
-  const nat=!!x.nat,body=String(x.text).slice(0,5000),title=String(x.head||x.text).slice(0,80);
-  const row={title,body,category:String(x.cat||'Genel').slice(0,30),national:nat,il:nat?null:x.il,ilce:nat?null:x.ilce,followers_only:x.whoTopic==='followers',comments_by:WHOC[x.whoComment]||'all'};
-  if(x.link)row.link_url=x.link.url;
-  const [r]=await ins('topics',row,true);
-  if(x.poll&&x.poll.o.length){await ins('poll_options',x.poll.o.map((o,i)=>({topic_id:r.id,position:i,label:String(o[0]).slice(0,40)})));
-   const ops=await rest('poll_options?topic_id=eq.'+r.id+'&select=id&order=position');x.pollIds=ops.map(o=>Number(o.id))}
-  x.id=Number(r.id);x.db=true;x.score=0;x.vote=0;x.t=tms(r.created_at);
-  shadow.tp[x.id]={saved:false,text:x.text,gone:false};
-  feed();
- }catch(e){const i=list.indexOf(x);if(i>-1)list.splice(i,1);feed();toastErr(e)}});
-sb.comment=(top,pr,c)=>enqueue(async()=>{
- try{
-  const [r]=await ins('comments',{topic_id:top.id,parent_id:pr?pr.id:null,body:String(c.t).slice(0,500)},true);
-  c.id=Number(r.id);c.db=true;c.s=0;c.v=0;shadow.cm[c.id]={t:c.t,u:c.u};
-  try{if(!$('#sheet').hidden)comments();redraw()}catch(_){}
- }catch(e){const l=pr?pr.r:top.comments,i=l.indexOf(c);if(i>-1)l.splice(i,1);try{comments();redraw()}catch(_){}toastErr(e)}});
-sb.vote=(o,kind)=>enqueue(async()=>{
- const post=kind==='post',now=post?o.vote:o.v,id=o.id;
- const prev=o._sv||0;if(now===prev)return;
- if((post?o.user:o.u)===me.nick){if(post){o.score-=now-prev;o.vote=prev}else{o.s-=now-prev;o.v=prev}try{comments();redraw()}catch(_){}say('Kendi içeriğine oy veremezsin');return}
- try{
-  const t=post?'topic_votes':'comment_votes',k=post?'topic_id':'comment_id';
-  if(now===0)await del(t,k+'=eq.'+id+'&user_id=eq.'+ME);
-  else if(prev===0)await ins(t,{[k]:id,value:now});
-  else await upd(t,k+'=eq.'+id+'&user_id=eq.'+ME,{value:now});
-  o._sv=now;
- }catch(e){if(post){o.score-=now-prev;o.vote=prev}else{o.s-=now-prev;o.v=prev}try{comments();redraw()}catch(_){}toastErr(e)}});
-sb.poll=x=>enqueue(async()=>{
- const i=x.poll.v;
- try{await ins('poll_votes',{topic_id:x.id,option_id:x.pollIds[i]})}
- catch(e){x.poll.o[i][1]--;x.poll.v=null;try{redraw()}catch(_){}toastErr(e)}});
-sb.send=(u,t,m)=>enqueue(async()=>{
- try{if(!uid[u])throw new Error('Kullanıcı bulunamadı');await ins('messages',{recipient:uid[u],body:String(t).slice(0,1000)})}
- catch(e){const a=chats[u]||[],i=a.indexOf(m);if(i>-1)a.splice(i,1);try{render()}catch(_){}
-  say(/row-level|izin/i.test(e.message)?'Mesaj gönderilemedi: karşı taraf onaylayana kadar en fazla 3 mesaj atabilirsin ya da mesajlara kapalı':msgOf(e))}});
-sb.pull=()=>enqueue(async()=>{try{const keep=cur?cur.id:null;await load(false);if(keep!=null)cur=list.find(x=>x.id===keep)||cur;feed();if(view!=='home')render()}catch(e){toastErr(e)}});
+  const ops=[];
+  for(const n of follows)if(!SNAP.follows.has(n))ops.push(async()=>{const id=await idOf(n);if(!id)return;const {error}=await SB.from('follows').insert({follower:uid,followee:id});if(error)throw error;SNAP.follows.add(n)});
+  for(const n of SNAP.follows)if(!follows.has(n))ops.push(async()=>{const id=await idOf(n);if(!id)return;const {error}=await SB.from('follows').delete().eq('follower',uid).eq('followee',id);if(error)throw error;SNAP.follows.delete(n)});
+  for(const n of blocked)if(!SNAP.blocked.has(n))ops.push(async()=>{const id=await idOf(n);if(!id)return;const {error}=await SB.from('blocks').insert({blocker:uid,blocked:id});if(error)throw error;SNAP.blocked.add(n);follows.delete(n);SNAP.follows.delete(n)});
+  for(const n of SNAP.blocked)if(!blocked.has(n))ops.push(async()=>{const id=await idOf(n);if(!id)return;const {error}=await SB.from('blocks').delete().eq('blocker',uid).eq('blocked',id);if(error)throw error;SNAP.blocked.delete(n)});
+  for(const x of list){if(!x.db||x.id<0)continue;const was=SNAP.saved.has(x.id);
+   if(x.saved&&!was)ops.push(async()=>{const {error}=await SB.from('saved').insert({topic_id:x.id});if(error)throw error;SNAP.saved.add(x.id)});
+   if(!x.saved&&was)ops.push(async()=>{const {error}=await SB.from('saved').delete().eq('topic_id',x.id).eq('user_id',uid);if(error)throw error;SNAP.saved.delete(x.id)})}
+  const N=window.__notes||[],unread=N.filter(n=>n.db&&n.read&&!NR.has(n.db)).map(n=>n.db);
+  if(unread.length)ops.push(async()=>{const {error}=await SB.from('notifications').update({read:true}).in('id',unread);if(error)throw error;unread.forEach(i=>NR.add(i))});
+  const gone=[...NR].filter(i=>!N.some(n=>n.db===i)),goneU=[];
+  const prevAll=window.__nIds||new Set();N.forEach(n=>n.db&&prevAll.add(n.db));
+  if(N.length===0&&prevAll.size){const ids=[...prevAll];ops.push(async()=>{await SB.from('notifications').delete().in('id',ids);prevAll.clear();NR.clear()})}
+  window.__nIds=prevAll;
+  const S=SNAP.me,pu={},su={};
+  if(me.char!==S.char)pu.avatar=me.char;
+  if((me.bio||'')!==(S.bio||''))pu.bio=(me.bio||'').slice(0,120)||null;
+  if(me.cover!==S.cover){if(me.cover==='photo'){if(PATHS.cover)pu.cover=PATHS.cover}else pu.cover=(me.cover&&me.cover!=='auto')?me.cover:null}
+  if(me.il!==S.il)su.il=me.il;if(me.ilce!==S.ilce)su.ilce=me.ilce;
+  if(me.showRegion!==S.showRegion)su.show_region=!!me.showRegion;
+  if(me.whoMsg!==S.whoMsg)su.who_msg=COMBY[me.whoMsg]||'all';
+  if(me.nComment!==S.nComment)su.notify_comments=!!me.nComment;
+  if(me.nFollow!==S.nFollow)su.notify_follows=!!me.nFollow;
+  if(me.nMsg!==S.nMsg)su.notify_messages=!!me.nMsg;
+  if(Object.keys(pu).length)ops.push(async()=>{const {error}=await SB.from('profiles').update(pu).eq('id',uid);if(error)throw error;hook.chars[me.nick]=me.char});
+  if(Object.keys(su).length)ops.push(async()=>{const {error}=await SB.from('private_settings').update(su).eq('id',uid);if(error)throw error;if(su.il)UP[me.nick]={il:me.il,ilce:me.ilce}});
+  for(const f of ops){try{await f()}catch(e){fail(e);try{await loadSocial()}catch(_){}}}
+  if(ops.length)snapMe();
+  const pj=prefsJson();if(pj!==SNAP.prefs){SNAP.prefs=pj;try{localStorage.setItem('fig_prefs_'+uid,pj);localStorage.setItem('fig_theme',me.light?'light':'dark')}catch(e){}}
+ }catch(e){console.warn(e)}finally{syncing=false}}
+const socialDirty=()=>[...follows].some(n=>!SNAP.follows.has(n))||[...SNAP.follows].some(n=>!follows.has(n))||[...blocked].some(n=>!SNAP.blocked.has(n))||[...SNAP.blocked].some(n=>!blocked.has(n));
 
-/* istekleri diff ile yakala: tıklama, giriş, değişim */
-['click','change','submit','focusout'].forEach(ev=>document.addEventListener(ev,queueSync,true));
-/* sunucudan gelen yeni mesaj/bildirimler */
-setInterval(()=>{if(!sb.ready||document.hidden||!S)return;enqueue(async()=>{
- const [nts,msgs]=await Promise.all([all('notifications?select=id,actor_id,type,topic_id,read,created_at&order=created_at.desc'),all('messages?select=id,sender,recipient,body,created_at&order=created_at')]);
- const before=window._notes.length+'|'+JSON.stringify(window._notes.map(n=>n.id+n.read));
- buildNotes(nts);
- const oldKeys=Object.keys(chats).map(k=>k+chats[k].length).join(',')+'|'+reqs.length;
- const sel=document.activeElement&&document.activeElement.id==='msg';
- buildMsgs(msgs);
- const nk=Object.keys(chats).map(k=>k+chats[k].length).join(',')+'|'+reqs.length;
- snapshotNotes();
- if(nk!==oldKeys&&view==='inbox'&&!sel)render()})},25000);
-function snapshotNotes(){shadow.notes=Object.fromEntries(window._notes.map(n=>[n.id,n.read]));shadow.reqs=new Set(reqs.map(r=>r.u))}
-
-/* ---------- giriş / kayıt ekranı ---------- */
+/* ---- giriş / kayıt ekranı ---- */
+let mode='reg';
 const reg=$('#reg');
-const box=document.createElement('div');box.id='authBox';
-box.innerHTML=`<div class="seg" id="authTabs"><button type="button" class="on" data-am="up">Üye ol</button><button type="button" data-am="in">Giriş yap</button></div>
-<div id="upOnly"><input class="field" id="aname" placeholder="Adın (kimseye gösterilmez)" autocomplete="given-name" maxlength="60">
-<div class="two"><select class="field" id="ail" aria-label="İl"></select><select class="field" id="ailce" aria-label="İlçe"></select></div></div>
-<input class="field" id="aemail" type="email" placeholder="E-posta" autocomplete="email" autocapitalize="off">
-<input class="field" id="apass" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password">
-<div id="consentSlot"></div>
-<button class="btn verify-send-btn" type="button" id="authGo">Üye ol</button>
-<p class="mute" id="authMsg" role="status" style="margin:0;text-align:center;line-height:1.45"></p>`;
-reg.querySelector('h1').after(box);
-$('#consentSlot').append(reg.querySelector('.consent'));
-const style=document.createElement('style');style.textContent='#reg #regDetails,#reg #regVerify,#reg #skip,#reg .demo-note,#reg h1+.demo-note{display:none!important}#authBox{display:flex;flex-direction:column;gap:7px}#authBox select.field{min-width:0}#upOnly{display:flex;flex-direction:column;gap:7px}#authMsg.err{color:#e5484d;font-weight:600}[data-reset]{display:none!important}';
-document.head.append(style);
-const ilSel=$('#ail'),ilceSel=$('#ailce');
-ilSel.innerHTML=ils.map(k=>`<option ${k==='İstanbul'?'selected':''}>${k}</option>`).join('');
-const fillIlce=()=>{ilceSel.innerHTML=geo[ilSel.value].map(k=>`<option ${k==='Kadıköy'?'selected':''}>${k}</option>`).join('')};
-fillIlce();ilSel.onchange=fillIlce;
-let mode='up';
-const msgEl=$('#authMsg'),showMsg=(t,err)=>{msgEl.textContent=t;msgEl.className='mute'+(err?' err':'')};
-$('#authTabs').onclick=e=>{const b=e.target.closest('[data-am]');if(!b)return;mode=b.dataset.am;
- $$('#authTabs button').forEach(x=>x.classList.toggle('on',x===b));
- $('#upOnly').hidden=mode!=='up';$('#consentSlot').hidden=mode!=='up';$('#authGo').textContent=mode==='up'?'Üye ol':'Giriş yap';
- $('#apass').autocomplete=mode==='up'?'new-password':'current-password';showMsg('')};
-const trAuth=m=>{m=String(m);
- if(/Invalid login/i.test(m))return 'E-posta ya da şifre hatalı';
- if(/already registered|already been registered/i.test(m))return 'Bu e-posta zaten kayıtlı. Giriş yap sekmesini kullan';
- if(/at least 6|weak/i.test(m))return 'Şifre en az 6 karakter olmalı';
- if(/not confirmed/i.test(m))return 'E-postanı doğrulaman gerekiyor. Gelen kutundaki bağlantıya dokun';
- if(/banned/i.test(m))return 'Hesabın askıya alındı';
+reg.hidden=true;
+function setMode(m){mode=m;const login=m==='login';
+ $('#modeReg').classList.toggle('on',!login);$('#modeLogin').classList.toggle('on',login);
+ $('#rname').closest('.two').hidden=login;$('.consent').hidden=login;
+ $('#sendCode').textContent=login?'Giriş yap':'Kayıt ol';
+ $('#rpass').autocomplete=login?'current-password':'new-password';
+ $('#google').textContent=login?'Google ile giriş yap':'Google ile kayıt ol'}
+function prepAuth(){
+ $('#useEmail').parentElement.hidden=true;$('#skip').hidden=true;$('#rcode').hidden=false;$('#rcode').maxLength=10;$('#rcode').placeholder='Doğrulama kodu';$('#rcode').setAttribute('aria-label','Doğrulama kodu');
+ $('#verifyCode').textContent='Doğrula ve devam et';$('#editDetails').textContent='E-postayı değiştir';
+ $('#modeReg').onclick=()=>setMode('reg');$('#modeLogin').onclick=()=>setMode('login');
+ $('#rcontact').type='email';$('#rcontact').placeholder='ornek@mail.com';
+ setMode('reg')}
+let pendMail='',step='email',cool=0,coolT=null;
+const setRem=()=>{const c=$('#arem');REM=!c||c.checked;try{localStorage.setItem(RK,REM?'1':'0')}catch(e){}};
+const otpMsg=e=>{const m=String((e&&e.message)||e);
+ const w=m.match(/after (\d+) seconds/i);if(w)return 'Yeni kod için '+w[1]+' saniye bekle';
+ if(/expired|invalid/i.test(m)&&/token|otp|code/i.test(m))return 'Kod hatalı ya da süresi dolmuş. Yeni kod iste';
+ if(/sending .*email|unexpected_failure/i.test(m))return 'Mail gönderilemedi, biraz sonra tekrar dene';
  if(/rate limit|too many/i.test(m))return 'Çok fazla deneme yapıldı, biraz sonra tekrar dene';
- if(/valid email|invalid.*email|Unable to validate email/i.test(m))return 'Geçerli bir e-posta yaz';
- if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'İnternet bağlantısı yok';
- return m};
-async function enter(){
- showMsg('Yükleniyor…');
+ return errMsg(e)};
+function paintStep(){const c=step==='code';
+ $('#regDetails').hidden=c;$('#regVerify').hidden=!c;$('#modeReg').parentElement.hidden=c}
+function startCool(sec){cool=sec;clearInterval(coolT);const b=$('#resendCode');
+ const tick=()=>{b.disabled=cool>0;b.textContent=cool>0?'Kodu tekrar gönder ('+cool+')':'Kodu tekrar gönder';if(cool<=0)clearInterval(coolT);cool--};tick();coolT=setInterval(tick,1000)}
+function showCode(mail,text){pendMail=mail;step='code';paintStep();
+ $('#codeInfo').textContent=text||(mail+' adresine doğrulama kodu gönderdik. Gelen kutunu, gerekirse spam klasörünü kontrol et.');
+ $('#rcode').value='';$('#rcode').focus();startCool(60)}
+async function doAuth(){
+ const mail=$('#rcontact').value.trim().toLowerCase(),pw=$('#rpass').value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return say('Geçerli bir e-posta adresi gir');
+ if(pw.length<8)return say('Şifre en az 8 karakter olmalı');
+ setRem();
+ if(mode==='login'){const {error}=await SB.auth.signInWithPassword({email:mail,password:pw});
+  if(error){
+   if(/confirm/i.test(error.message)){const r=await SB.auth.resend({type:'signup',email:mail});
+    if(r.error)return say(otpMsg(r.error));
+    return showCode(mail,'E-postan henüz doğrulanmamış. '+mail+' adresine yeni bir doğrulama kodu gönderdik.')}
+   return say('E-posta veya şifre hatalı')}
+  return}
+ const name=$('#rname').value.trim(),sur=$('#rsurname').value.trim();
+ if(!name||!sur)return say('Adını ve soyadını gir');
+ if(!consented())return;
+ const btn=$('#sendCode');btn.disabled=true;
  try{
-  const pend=(()=>{try{return JSON.parse(ls.get(PK)||'null')}catch(e){return null}})();
-  if(pend&&pend.email===S.user.email){try{await upd('private_settings','id=eq.'+S.user.id,{full_name:pend.name||null,il:pend.il,ilce:pend.ilce})}catch(e){}ls.del(PK)}
-  await load(true);
-  apply();reg.hidden=true;showMsg('');
-  setTab('il');go('home');
-  say('Hoş geldin, '+me.nick);
- }catch(e){
-  if(e&&e.auth){S=null;saveS()}
-  reg.hidden=false;showMsg(trAuth(e.message),true)}}
-$('#authGo').onclick=async()=>{
- const email=$('#aemail').value.trim(),pw=$('#apass').value;
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showMsg('Geçerli bir e-posta yaz',true);
- if(pw.length<6)return showMsg('Şifre en az 6 karakter olmalı',true);
- if(mode==='up'&&!consented())return;
- const btn=$('#authGo');btn.disabled=true;showMsg('Lütfen bekle…');
+  const {data,error}=await SB.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:location.origin,data:{full_name:(name+' '+sur).slice(0,80)}}});
+  if(error)return say(/registered|already/i.test(error.message)?'Bu e-posta zaten kayıtlı, giriş yap':otpMsg(error));
+  if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return say('Bu e-posta zaten kayıtlı, giriş yap');
+  if(data.user&&!data.session)showCode(mail)
+ }finally{btn.disabled=false}}
+async function checkCode(){
+ const token=$('#rcode').value.replace(/\s/g,'');
+ if(!/^\d{6,10}$/.test(token))return say('Mailindeki kodu yaz');
+ setRem();
+ const btn=$('#verifyCode');btn.disabled=true;
  try{
-  let d;
-  if(mode==='up'){
-   ls.set(PK,JSON.stringify({email,name:$('#aname').value.trim(),il:ilSel.value,ilce:ilceSel.value}));
-   d=await raw('/auth/v1/signup',{method:'POST',auth:false,body:{email,password:pw}});
-   if(!d.access_token){showMsg('Doğrulama bağlantısı e-postana gönderildi. Bağlantıya dokunduktan sonra buradan Giriş yap sekmesiyle gir.');btn.disabled=false;return}
-  }else d=await raw('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email,password:pw}});
-  S=null;setSess({...d,user:d.user});
-  await enter();
- }catch(e){showMsg(trAuth(e.message),true)}
- btn.disabled=false};
-box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('#authGo').click()}});
+  const {error}=await SB.auth.verifyOtp({email:pendMail,token,type:'signup'});
+  if(error)return say(otpMsg(error));
+  step='email';paintStep()
+ }finally{btn.disabled=false}}
+async function resendCode(){
+ if(cool>0||!pendMail)return;
+ const btn=$('#resendCode');btn.disabled=true;
+ const {error}=await SB.auth.resend({type:'signup',email:pendMail});
+ if(error){btn.disabled=false;return say(otpMsg(error))}
+ say('Yeni kod gönderildi');startCool(60)}
+function wireAuth(){
+ $('#sendCode').onclick=()=>doAuth().catch(fail);
+ $('#verifyCode').onclick=()=>checkCode().catch(fail);
+ $('#resendCode').onclick=()=>resendCode().catch(fail);
+ $('#editDetails').onclick=()=>{step='email';paintStep()};
+ $('#google').addEventListener('click',setRem,true);
+ $('#google').onclick=async()=>{if(mode==='reg'&&!consented())return;
+  const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)fail(error)};
+ $('#rpass').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doAuth().catch(fail)}};
+ $('#rcode').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkCode().catch(fail)}}}
 
-/* ---------- çıkış, hesap silme, şifre ---------- */
-function resetState(){sb.ready=false;list.length=0;follows.clear();followers.clear();friends.clear();blocked.clear();approved.clear();reqs.length=0;Object.keys(chats).forEach(k=>delete chats[k]);userReports.length=0;tickets.length=0;window._notes.length=0;window._badge&&window._badge();shadow={}}
-const logout0=logout;
-logout=function(){const t=S&&S.access_token;if(t)fetch(BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{});S=null;saveS();resetState();me.photo=null;logout0();$('#upOnly').hidden=mode!=='up';showMsg('')};
-function relogin(){S=null;saveS();resetState();logout0();showMsg('Oturum süresi doldu, tekrar giriş yap',true)}
-wipeAccount=function(){const done=raw('/rest/v1/rpc/delete_my_account',{method:'POST',body:{}}).catch(e=>toastErr(e));ls.del(prefKey());enqueue(()=>done);resetState()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-chpass]');if(!b)return;
- e.stopPropagation();e.preventDefault();
- const n=$('#secNewPass').value,c=$('#secConfirmPass').value;
- if(n.length<6)return say('Yeni şifre en az 6 karakter olmalı');if(n!==c)return say('Yeni şifreler eşleşmiyor');
- raw('/auth/v1/user',{method:'PUT',body:{password:n}}).then(()=>{$('#secOldPass').value='';$('#secNewPass').value='';$('#secConfirmPass').value='';say('Şifren güncellendi')},e=>say(trAuth(e.message)))},true);
+/* ---- ilk giriş: bölge seçimi ---- */
+function askRegion(){return new Promise(res=>{
+ $('#regDetails').hidden=true;$('#regVerify').hidden=true;reg.hidden=false;
+ let box=$('#regRegion');if(!box){box=document.createElement('div');box.id='regRegion';reg.append(box)}
+ const il0='İstanbul';
+ box.innerHTML=`<p class="mute">Bölgeni seç: bölgendeki konuları göreceksin. Sonra Ayarlar'dan değiştirebilirsin.</p>${sel('o',il0,geo[il0][0])}<button class="btn" type="button" id="oksave">Devam et</button>`;
+ box.querySelector('#oil').onchange=e=>{box.querySelector('#oilce').innerHTML=geo[e.target.value].map(k=>`<option>${k}</option>`).join('')};
+ box.querySelector('#oksave').onclick=async()=>{const il=$('#oil').value,ilce=$('#oilce').value;
+  const {error}=await SB.from('private_settings').update({il,ilce}).eq('id',uid);if(error)return fail(error);
+  me.il=il;me.ilce=ilce;UP[me.nick]={il,ilce};box.remove();res()}})}
 
-/* ---------- gerçek olmayan demo parçalarını gizle ---------- */
-const sec0=setBody.security;setBody.security=()=>sec0().split('\n<div class="box"><b>İki aşamalı')[0];
-const view0=setBody.help;setBody.help=()=>view0().replace(/Demo: talebin[^<]*/,'Talebin yönetim ekibine iletilir.');
-const ntf0=setBody.notify;setBody.notify=()=>ntf0().replace(/<span class="mute">Demo:[^<]*<\/span>/,'');
+/* ---- açılış ---- */
+async function boot(){
+ if(booting)return;booting=true;
+ try{
+  await loadMe();
+  if(!me.il)await askRegion();
+  await loadSocial();await loadTopics();await loadMessages();await loadNotifs();loadMine();
+  snapMe();booted=true;reg.hidden=true;
+  $('#regDetails').hidden=false;$('#regVerify').hidden=true;
+  rIl=null;rIlce='';setTab('tr');if(!shown().length)setTab('il');
+  skelNext=true;go('home');window.__sk=1;
+ }catch(e){console.error(e);say(errMsg(e));reg.hidden=false}
+ booting=false}
+SB.auth.onAuthStateChange((ev,session)=>{
+ if(session&&session.user&&uid!==session.user.id){uid=session.user.id;setTimeout(boot,0)}
+ if(!session&&uid){uid=null;location.reload()}});
 
-/* ---------- açılış ---------- */
-if(S&&S.user){reg.hidden=true;enter()}
+/* ---- yönetim paneli ---- */
+const ADM={tab:'stats',f:'open',stats:null,reports:null,users:null,q:'',loading:false,open:null,det:{},mh:{}};
+async function admLoad(){ADM.loading=true;
+ try{if(ADM.tab==='stats'){const r=await SB.rpc('admin_stats');if(r.error)throw r.error;ADM.stats=r.data}
+  if(ADM.tab==='reports'){const r=await SB.rpc('admin_report_list',{p_status:ADM.f});if(r.error)throw r.error;ADM.reports=r.data||[]}
+  if(ADM.tab==='users'){const r=await SB.rpc('admin_users',{p_search:ADM.q||null});if(r.error)throw r.error;ADM.users=r.data||[];
+   if(ADM.open&&ADM.det[ADM.open]===undefined){const x=await SB.rpc('admin_user_detail',{p_user:ADM.open});ADM.det[ADM.open]=x.error?null:x.data}}}
+ catch(e){fail(e)}ADM.loading=false;if(view==='me'&&sub==='set'&&setPage==='admin')render()}
+const TT={topic:'Konu',comment:'Yorum',user:'Kullanıcı',message:'Mesaj'};
+const HRS=[[1,'1 saat'],[5,'5 saat'],[10,'10 saat'],[24,'24 saat'],[72,'3 gün'],[168,'7 gün'],[720,'30 gün']];
+const mhSel=(key,def)=>{const cur=+(ADM.mh[key]||def||24);return `<select class="field" data-admsel="${key}" id="mh-${key}" aria-label="Susturma süresi" style="width:auto;min-width:0;padding:5px 8px">${HRS.map(([h,t])=>`<option value="${h}"${h===cur?' selected':''}>${t}</option>`).join('')}</select>`};
+const mhGet=key=>{const el=$('#mh-'+key);return el?+el.value:+(ADM.mh[key]||24)};
+const fdt=s=>s?new Date(s).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}):'—';
+const leftTxt=s=>{const m=Math.max(0,Math.round((Date.parse(s)-Date.now())/60000));return m>=1440?Math.floor(m/1440)+' gün '+Math.floor(m%1440/60)+' sa':m>=60?Math.floor(m/60)+' sa '+m%60+' dk':m+' dk'};
+const isMuted=u=>!!(u.muted_until&&new Date(u.muted_until)>new Date());
+const whoBtn=n=>`<button type="button" class="who" data-who="${esc(n)}" style="font-weight:800">${esc(n)}</button>`;
+const kv=(a,b)=>`<div class="row" style="align-items:flex-start;gap:10px"><span class="mute" style="flex:0 0 40%">${a}</span><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(b===null||b===undefined||b===''?'—':b)}</span></div>`;
+const sect=(t,body)=>`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px;display:flex;flex-direction:column;gap:5px"><b>${t}</b>${body}</div>`;
+const yn=v=>v?'Açık':'Kapalı';
+const uaShort=ua=>{ua=String(ua||'');if(!ua)return 'Bilinmeyen cihaz';
+ const os=/iPhone|iPad/.test(ua)?'iPhone/iPad':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac OS X|Macintosh/.test(ua)?'Mac':/Linux/.test(ua)?'Linux':'';
+ const br=/Edg\//.test(ua)?'Edge':/OPR\/|Opera/.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/CriOS|Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'Tarayıcı';
+ return br+(os?' · '+os:'')};
+const detHtml=u=>{const d=ADM.det[u.id];
+ if(d===undefined)return '<div class="mute" style="margin-top:8px">Yükleniyor…</div>';
+ if(d===null)return '<div class="mute" style="margin-top:8px">Detay alınamadı.</div>';
+ const a=d.account||{},p=d.profile||{},pr=d.private||{},s=d.sanction||{},c=d.counts||{};
+ const st=s.banned?'Yasaklı':(s.muted_until&&new Date(s.muted_until)>new Date()?'Susturulmuş, '+leftTxt(s.muted_until)+' kaldı':'Kısıtlama yok');
+ const prov=(a.providers||[]).map(x=>x==='email'?'E-posta + şifre':x==='google'?'Google':x).join(', ');
+ let h=sect('Hesap',
+  kv('E-posta',a.email)+
+  kv('E-posta doğrulama',a.email_confirmed_at?'Doğrulandı · '+fdt(a.email_confirmed_at):'Doğrulanmadı')+
+  kv('Giriş yöntemi',prov)+kv('Kayıt tarihi',fdt(a.created_at))+kv('Son giriş',fdt(a.last_sign_in_at))+
+  kv('Telefon',a.phone)+kv('Kullanıcı kimliği',u.id));
+ h+=sect('Yönetici işlemleri',`<div class="chips">${d.is_admin?(u.id===uid?'<span class="mute">Kendi yetkini buradan alamazsın.</span>':`<button class="small danger" data-adm="act:${u.id}:revoke">Yönetici yetkisini al</button>`):`<button class="small" data-adm="act:${u.id}:grant">Yönetici yap</button>`}<button class="small" data-adm="act:${u.id}:logout">Tüm oturumlarını kapat</button></div>`);
+ h+=sect('Oturumlar ve IP adresleri',((d.sessions||[]).map(s=>`<div style="overflow-wrap:anywhere"><b>${esc(s.ip||'—')}</b><br><span class="mute">${esc(uaShort(s.user_agent))} · açılış ${esc(fdt(s.created_at))} · son hareket ${esc(fdt(s.updated_at))}</span></div>`).join('')||'<span class="mute">Açık oturum yok.</span>')+'<span class="mute">Sadece açık oturumların IP adresleri tutulur. Kullanıcı çıkış yapınca ya da oturumu kapatılınca kaydı silinir.</span>');
+ h+=sect('Giriş kayıtları (IP geçmişi)','<div style="max-height:260px;overflow:auto">'+((d.ip_log||[]).map(s=>`<div style="overflow-wrap:anywhere;padding:3px 0"><b>${esc(s.ip||'—')}</b> <span class="mute">· ${esc(fdt(s.created_at))} · ${esc(uaShort(s.user_agent))}</span></div>`).join('')||'<span class="mute">Kayıt yok.</span>')+'</div><span class="mute">Her yeni girişte IP ve cihaz kaydedilir, çıkış yapılsa da silinmez. Kayıt tutmaya başlamadan önceki girişler yoktur.</span>');
+h+=sect('Profil ve gizli bilgiler',
+  kv('Gerçek ad (kimseye gösterilmez)',pr.full_name)+
+  kv('Bölge (profil)',[p.il,p.ilce].filter(Boolean).join(' / '))+
+  kv('Bölge (özel ayar)',[pr.il,pr.ilce].filter(Boolean).join(' / '))+
+  kv('Biyografi',p.bio)+kv('Bölgesi görünsün mü',yn(pr.show_region))+kv('Kim mesaj atabilir',pr.who_msg)+
+  kv('Bildirimler','yorum: '+yn(pr.notify_comments)+' · takip: '+yn(pr.notify_follows)+' · mesaj: '+yn(pr.notify_messages)));
+ h+=sect('Kısıtlama',kv('Durum',st)+kv('Sebep',s.reason)+kv('Koyan yönetici',s.set_by_nick)+kv('Son değişiklik',s.updated_at?fdt(s.updated_at):null));
+ h+=sect('Etkinlik',
+  kv('Konu',c.topics+' aktif · '+c.topics_removed+' kaldırılmış')+
+  kv('Yorum',c.comments+' aktif · '+c.comments_removed+' kaldırılmış')+
+  kv('Verdiği oy','konu: '+c.topic_votes+' · yorum: '+c.comment_votes)+
+  kv('Takipçi / takip ettiği',c.followers+' / '+c.following)+
+  kv('Engellediği / engelleyen',c.blocks_made+' / '+c.blocked_by)+
+  kv('Kaydettiği konu',c.saved)+
+  kv('Özel mesaj (içerik gösterilmez)','gönderdiği: '+c.messages_sent+' · aldığı: '+c.messages_received)+
+  kv('Okunmamış bildirim',c.unread_notifications)+
+  kv('Yaptığı şikâyet',c.reports_filed)+kv('Hakkındaki şikâyet',c.reports_against));
+ const rm=(t,it)=>`<button class="small${it.removed?'':' danger'}" data-adm="rm:${t}:${it.id}">${it.removed?'Geri al':'Kaldır'}</button>`;
+ h+=sect('Son konuları (en çok 50)',(d.recent_topics||[]).map(t=>`<div class="row" style="align-items:flex-start;gap:8px"><span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(t.title)}</b>${t.removed?' <span class="mute">· kaldırılmış</span>':''}<br><span class="mute">${esc([t.il,t.ilce].filter(Boolean).join(' / '))} · ${esc(ago(Date.parse(t.created_at)))} · ${esc(t.score)} puan</span>${t.body?`<br><span class="mute">${esc(t.body)}</span>`:''}</span>${rm('topic',t)}</div>`).join('')||'<span class="mute">Konu yok.</span>');
+ h+=sect('Son yorumları (en çok 50)',(d.recent_comments||[]).map(t=>`<div class="row" style="align-items:flex-start;gap:8px"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(t.body)}${t.removed?' <span class="mute">· kaldırılmış</span>':''}<br><span class="mute">${esc(ago(Date.parse(t.created_at)))} · ${esc(t.score)} puan</span></span>${rm('comment',t)}</div>`).join('')||'<span class="mute">Yorum yok.</span>');
+ h+=sect('Hakkındaki şikâyetler',(d.reports_about||[]).map(r=>`<div style="overflow-wrap:anywhere"><b>${TT[r.target_type]||esc(r.target_type)}</b> · ${esc(r.reason)}<br><span class="mute">Bildiren: ${esc(r.reporter_nick||'?')} · ${esc(ago(Date.parse(r.created_at)))} · ${r.status==='open'?'açık':'sonuç: '+esc(r.action||'kapalı')}</span></div>`).join('')||'<span class="mute">Şikâyet yok.</span>');
+ return h};
+const admHtml=()=>{
+ const seg=`<div class="seg">${[['stats','Özet'],['reports','Şikâyetler'],['users','Kullanıcılar']].map(([k,t])=>`<button data-adm="tab:${k}" class="${ADM.tab===k?'on':''}">${t}</button>`).join('')}</div>`;
+ let body='';
+ if(ADM.tab==='stats'){const d=ADM.stats;body=!d?'<span class="mute">Yükleniyor…</span>':`<div class="box">${[['Üye',d.users],['24 saatte yeni üye',d.users_24h],['7 günde yeni üye',d.users_7d],['Konu',d.topics],['24 saatte konu',d.topics_24h],['Yorum',d.comments],['24 saatte yorum',d.comments_24h],['Açık şikâyet',d.reports_open],['Yasaklı üye',d.banned]].map(([a,b])=>`<div class="row"><span style="flex:1">${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`}
+ if(ADM.tab==='reports'){body=`<div class="seg">${[['open','Açık'],['closed','Kapalı'],['all','Hepsi']].map(([k,t])=>`<button data-adm="f:${k}" class="${ADM.f===k?'on':''}">${t}</button>`).join('')}</div>`+(ADM.reports===null?'<span class="mute">Yükleniyor…</span>':ADM.reports.map((r,i)=>`<div class="box"><div class="row"><span style="flex:1;min-width:0"><b>${TT[r.target_type]||esc(r.target_type)}</b> · ${r.target_nick?whoBtn(r.target_nick):'?'}</span><span class="mute">${esc(ago(Date.parse(r.created_at)))}</span></div>${r.target_text?`<div class="mute" style="overflow-wrap:anywhere">${esc(r.target_text)}</div>`:''}<div><b>Neden:</b> ${esc(r.reason)}</div><div class="mute">Bildiren: ${esc(r.reporter_nick||'?')} · Bu içerik için ${esc(r.report_count)} şikâyet${r.target_removed?' · kaldırılmış':''}${r.status!=='open'?' · sonuç: '+esc(r.action||'kapalı'):''}</div>${r.status==='open'?`<div class="chips">${(r.target_type==='topic'||r.target_type==='comment')?`<button class="small" data-adm="rep:${i}:removed">İçeriği kaldır</button>`:''}${r.target_user?`${mhSel('r'+r.id)}<button class="small" data-adm="rep:${i}:muted">Sustur</button><button class="small danger" data-adm="rep:${i}:banned">Yasakla</button>`:''}<button class="small" data-adm="rep:${i}:dismissed">Reddet</button></div>`:''}</div>`).join('')||'<span class="mute">Şikâyet yok.</span>')}
+ if(ADM.tab==='users'){body=`<input class="field" id="admq" placeholder="Nick veya e-posta ara" value="${esc(ADM.q)}">`+(ADM.users===null?'<span class="mute">Yükleniyor…</span>':ADM.users.map((u,i)=>{const mu=isMuted(u),op=ADM.open===u.id;
+  return `<div class="box"><div class="row" style="gap:8px;flex-wrap:wrap"><span style="flex:1;min-width:0">${whoBtn(u.nick)}${u.is_admin?' <span class="mute">(yönetici)</span>':''}</span>${u.banned?'<span class="mute">yasaklı</span>':''}${mu?`<span class="mute">susturulmuş · ${esc(leftTxt(u.muted_until))} kaldı</span>`:''}</div><div class="mute" style="overflow-wrap:anywhere">${esc(u.email)} · ${esc([u.il,u.ilce].filter(Boolean).join(' / '))}</div><div class="mute">${esc(u.topic_count)} konu · ${esc(u.comment_count)} yorum · ${esc(u.reports_against)} şikâyet · kayıt ${esc(fdt(u.created_at))}</div><div class="chips" style="align-items:center">${u.is_admin?'':(u.banned?`<button class="small" data-adm="usr:${i}:unban">Kısıtlamayı kaldır</button>`:`${mhSel('u'+u.id)}<button class="small" data-adm="usr:${i}:mute">${mu?'Süreyi yenile':'Sustur'}</button>${mu?`<button class="small" data-adm="usr:${i}:unban">Susturmayı kaldır</button>`:''}<button class="small danger" data-adm="usr:${i}:ban">Yasakla</button>`)}<button class="small" data-adm="det:${u.id}">${op?'Detayı gizle':'Detay'}</button></div>${op?detHtml(u):''}</div>`}).join('')||'<span class="mute">Sonuç yok.</span>')}
+ return seg+body};
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-adm]');if(!b||!isAdmin)return;
+ const [k,a,c]=b.dataset.adm.split(':');
+ if(k==='tab'){ADM.tab=a;ADM.loading=false;render();admLoad();return}
+ if(k==='f'){ADM.f=a;ADM.reports=null;render();admLoad();return}
+ if(k==='det'){if(ADM.open===a){ADM.open=null;render();return}
+  ADM.open=a;render();
+  if(ADM.det[a]===undefined){const x=await SB.rpc('admin_user_detail',{p_user:a});if(x.error)fail(x.error);ADM.det[a]=x.error?null:x.data;render()}return}
+ if(k==='act'){
+  const nm=(ADM.users||[]).find(x=>x.id===a);const n=nm?nm.nick:'Kullanıcı';let r,msg;
+  if(c==='grant'){if(!confirm(n+' yönetici yapılsın mı? Tüm yönetim yetkilerine sahip olur.'))return;r=await SB.rpc('admin_set_admin',{p_user:a,p_admin:true});msg='Yönetici yapıldı'}
+  if(c==='revoke'){if(!confirm(n+' kullanıcısının yönetici yetkisi alınsın mı?'))return;r=await SB.rpc('admin_set_admin',{p_user:a,p_admin:false});msg='Yetki alındı'}
+  if(c==='logout'){if(!confirm(n+' kullanıcısının tüm oturumları kapatılsın mı?'))return;r=await SB.rpc('admin_revoke_sessions',{p_user:a});msg='Oturumlar kapatıldı'}
+  if(!r)return;if(r.error)return fail(r.error);say(msg);
+  ADM.det={};ADM.users=null;render();admLoad();return}
+ if(k==='rm'){const d=ADM.det[ADM.open];if(!d)return;
+  const it=((a==='topic'?d.recent_topics:d.recent_comments)||[]).find(x=>String(x.id)===c);if(!it)return;
+  const r=await SB.rpc('admin_remove_content',{p_type:a,p_id:String(c),p_removed:!it.removed});if(r.error)return fail(r.error);
+  say(it.removed?'Geri alındı':'Kaldırıldı');
+  const x=await SB.rpc('admin_user_detail',{p_user:ADM.open});ADM.det[ADM.open]=x.error?null:x.data;ADM.users=null;render();admLoad();return}
+ const san=async(user,banned,hours,reason)=>{const r=await SB.rpc('admin_set_sanction',{p_user:user,p_banned:banned,p_mute_hours:hours,p_reason:reason});return r.error};
+ try{
+  if(k==='rep'){const r=ADM.reports[+a];let err=null;
+   if(c==='removed')err=(await SB.rpc('admin_remove_content',{p_type:r.target_type,p_id:r.target_id,p_removed:true})).error;
+   if(c==='muted')err=await san(r.target_user,false,mhGet('r'+r.id),r.reason);
+   if(c==='banned'){if(!confirm('Kullanıcı kalıcı yasaklansın mı?'))return;err=await san(r.target_user,true,0,r.reason)}
+   if(err)return fail(err);
+   const x=await SB.rpc('admin_resolve_report',{p_id:r.id,p_action:c,p_note:null});if(x.error)return fail(x.error);
+   say('İşlem yapıldı');ADM.reports=null;render();admLoad()}
+  if(k==='usr'){const u=ADM.users[+a];let err;
+   if(c==='mute')err=await san(u.id,false,mhGet('u'+u.id),'Yönetici işlemi');
+   if(c==='ban'){if(!confirm(u.nick+' yasaklansın mı?'))return;err=await san(u.id,true,0,'Yönetici işlemi')}
+   if(c==='unban')err=await san(u.id,false,0,null);
+   if(err)return fail(err);say('Tamam');ADM.det={};ADM.users=null;render();admLoad()}
+ }catch(x){fail(x)}});
+document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.admsel;if(k)ADM.mh[k]=+e.target.value});
+document.addEventListener('input',e=>{if(e.target.id!=='admq')return;ADM.q=e.target.value.trim();clearTimeout(ADM.t);ADM.t=setTimeout(()=>{ADM.users=null;admLoad().then(()=>{const q=$('#admq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}})},400)});
+setBody.admin=()=>{if(ADM.loading===false&&((ADM.tab==='stats'&&!ADM.stats)||(ADM.tab==='reports'&&ADM.reports===null)||(ADM.tab==='users'&&ADM.users===null))){ADM.loading=true;setTimeout(admLoad,0)}return admHtml()};
+
+/* ---- ayar sayfalarını gerçeğe uydur ---- */
+const sec0=setBody.security;
+setBody.security=()=>{const parts=sec0().split('<div class="box">');return '<div class="box">'+parts[1]+'<div class="box"><b>Oturum güvenliği</b><span class="mute">Giriş e-posta ve şifre ya da Google ile yapılır. Şifreni değiştirebilir, hesabını Hesap sayfasından silebilirsin.</span></div>'};
+const help0=setBody.help;
+setBody.help=()=>help0().split('<div class="box">').filter(p=>p&&!/Sorun bildir|Taleplerim/.test(p.slice(0,60))).map(p=>'<div class="box">'+p).join('');
+
+/* ---- profil sayfasına gidince gerçek sayıları çek ---- */
+const op0=openProfile;openProfile=function(u,id){op0(u,id);if(u!==me.nick)loadProfile(u).catch(()=>{})};
+const go0=go;go=function(v){go0(v);if(v==='me')loadMine().then(()=>{if(view==='me')render()}).catch(()=>{});if(v==='inbox')loadMessages().then(()=>{if(view==='inbox'&&!open)render()}).catch(()=>{});if(v==='notif')loadNotifs().then(()=>{if(view==='notif')render()}).catch(()=>{})};
+
+/* ---- zamanlayıcılar ---- */
+setInterval(syncTick,700);
+setInterval(async()=>{if(!booted||document.hidden)return;
+ try{const n0=Object.values(chats).reduce((a,c)=>a+c.length,0)+reqs.length;if(!syncing&&!socialDirty())await loadSocial();await loadMessages();await loadNotifs();
+  const n1=Object.values(chats).reduce((a,c)=>a+c.length,0)+reqs.length;
+  if(view==='inbox'&&n1!==n0){const v=$('#msg')&&$('#msg').value;render();if(v&&$('#msg'))$('#msg').value=v;if(open)$('#page').scrollTop=1e6}}catch(e){}},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&booted&&Date.now()-lastLoad>90000&&view==='home'&&$('#sheet').hidden)hook.pull()});
+
+/* ---- başlat ---- */
+prepAuth();wireAuth();
+(async()=>{const {data}=await SB.auth.getSession();
+ if(data.session){uid=data.session.user.id;await boot()}else reg.hidden=false})().catch(e=>{console.error(e);reg.hidden=false});
 })();
 
 </script>
