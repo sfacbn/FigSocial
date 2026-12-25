@@ -10,17 +10,20 @@ import android.os.Bundle;
 import android.view.WindowInsets;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
-import java.io.ByteArrayOutputStream;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 
 public class MainActivity extends Activity {
     private static final int PICK_FILE = 1;
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String HOME = "https://" + HOST + "/";
+    private static final String SCHEME = "com.figsocial.app";
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
 
@@ -51,11 +54,25 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest request) {
+                // Uygulamanin kendi sayfasi icinde kal
+                if (HOST.equals(request.getUrl().getHost())) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()));
                 } catch (ActivityNotFoundException ignored) {
                 }
                 return true;
+            }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
+                if (!HOST.equals(request.getUrl().getHost())) return null;
+                try {
+                    if ("/".equals(request.getUrl().getPath())) {
+                        return new WebResourceResponse("text/html", "UTF-8", getAssets().open("index.html"));
+                    }
+                } catch (IOException ignored) {
+                }
+                return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -73,20 +90,24 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.loadDataWithBaseURL("https://appassets.androidplatform.net/", readPage(),
-                "text/html", "UTF-8", null);
+        web.loadUrl(pageFor(getIntent()));
     }
 
-    private String readPage() {
-        try (InputStream in = getAssets().open("index.html")) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-            return out.toString("UTF-8");
-        } catch (IOException e) {
-            return "<p>Uygulama sayfasi acilamadi.</p>";
-        }
+    // Tarayicidan com.figsocial.app://auth ile donulunce giris bilgisini sayfaya aktar
+    private String pageFor(Intent intent) {
+        Uri u = intent == null ? null : intent.getData();
+        if (u == null || !SCHEME.equals(u.getScheme())) return HOME;
+        String url = HOME;
+        if (u.getEncodedQuery() != null) url += "?" + u.getEncodedQuery();
+        if (u.getEncodedFragment() != null) url += "#" + u.getEncodedFragment();
+        return url;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent.getData() != null) web.loadUrl(pageFor(intent));
     }
 
     @Override
