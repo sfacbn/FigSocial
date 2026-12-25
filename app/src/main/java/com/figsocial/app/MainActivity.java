@@ -23,7 +23,7 @@ public class MainActivity extends Activity {
     private static final int PICK_FILE = 1;
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/";
-    private static final String SCHEME = "com.figsocial.app";
+    private static final String SCHEME = "figsocial";
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
 
@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
         web.loadUrl(pageFor(getIntent()));
     }
 
-    // Tarayicidan com.figsocial.app://auth ile donulunce giris bilgisini sayfaya aktar
+    // Tarayicidan figsocial://auth ile donulunce giris bilgisini sayfaya aktar
     private String pageFor(Intent intent) {
         Uri u = intent == null ? null : intent.getData();
         if (u == null || !SCHEME.equals(u.getScheme())) return HOME;
